@@ -141,7 +141,7 @@ export default function StudyPieceEditPage() {
     if (!user?.id) return
     setSaving(true)
     try {
-      const authorName = user.full_name?.trim() || 'Irmão'
+      const authorName = user.profile?.full_name?.trim() || 'Irmão'
       if (isNew) {
         const created = await createLodgeStudyPieceDraft({
           authorId: user.id,
@@ -307,7 +307,7 @@ export default function StudyPieceEditPage() {
       const row = await addLodgeStudyPieceComment({
         pieceId: piece.id,
         authorId: user.id,
-        authorName: user.full_name?.trim() || 'Irmão',
+        authorName: user.profile?.full_name?.trim() || 'Irmão',
         body: commentBody,
       })
       setComments((prev) => [...prev, row])
@@ -557,7 +557,9 @@ export default function StudyPieceEditPage() {
             <StudyPieceDocument
               title={title || 'Sem título'}
               authorName={
-                piece?.author_name || user?.full_name?.trim() || 'Irmão'
+                piece?.author_name ||
+                user?.profile?.full_name?.trim() ||
+                'Irmão'
               }
               bodyHtml={bodyHtml}
             />

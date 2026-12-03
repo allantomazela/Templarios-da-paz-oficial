@@ -9,17 +9,17 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | a0389e5 |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** módulo **Estudos / Peças** (`/dashboard/estudos`): papel timbrado multipágina (logo Loja + esquadro/compasso + GOB), editor TipTap (reuso das atas), PDF/impressão, rascunhos privados por autor, coordenação (VM/Secretário/1º/2º Vigilante) comenta/aprova e publica na Biblioteca via RPC. Migrations: `lodge_study_pieces`, `study_pieces_library_storage`. Asset: `public/gob-logo.png`.
+**O que ficou pronto:** correção de tipagem do CI para Estudos/Peças — tabelas/RPC em `supabase/types.ts` e uso de `user.profile?.full_name` em `StudyPieceEditPage.tsx`.
 
 ## Banco
 
-Tabelas `lodge_study_pieces` + `lodge_study_piece_comments` com RLS; funções `can_coordinate_study_pieces` e `publish_study_piece_to_library`; policy de storage `library/` para coordenação (já aplicadas no remoto).
+Sem mudança de banco nesta correção (tipos gerados/atualizados só no client).
 
 ## Onde continuar
 
-Validar no app: criar peça → PDF → enviar à coordenação → aprovar → publicar na Biblioteca com grau.
+Commit/push desta correção de tipagem; validar build CI e fluxo Estudos/Peças no app.
 
 ## Como ver isto de novo
 

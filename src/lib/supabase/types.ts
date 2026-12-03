@@ -2304,6 +2304,131 @@ export type Database = {
           },
         ]
       }
+      lodge_study_piece_comments: {
+        Row: {
+          id: string
+          piece_id: string
+          author_id: string
+          author_name: string
+          body: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          piece_id: string
+          author_id: string
+          author_name: string
+          body: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          piece_id?: string
+          author_id?: string
+          author_name?: string
+          body?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lodge_study_piece_comments_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lodge_study_piece_comments_piece_id_fkey"
+            columns: ["piece_id"]
+            isOneToOne: false
+            referencedRelation: "lodge_study_pieces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lodge_study_pieces: {
+        Row: {
+          id: string
+          author_id: string
+          author_name: string
+          title: string
+          body_html: string
+          status: string
+          target_degree: string | null
+          submitted_at: string | null
+          approved_at: string | null
+          approved_by: string | null
+          published_at: string | null
+          published_by: string | null
+          library_item_id: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          author_id: string
+          author_name: string
+          title: string
+          body_html?: string
+          status?: string
+          target_degree?: string | null
+          submitted_at?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          published_at?: string | null
+          published_by?: string | null
+          library_item_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          author_id?: string
+          author_name?: string
+          title?: string
+          body_html?: string
+          status?: string
+          target_degree?: string | null
+          submitted_at?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          published_at?: string | null
+          published_by?: string | null
+          library_item_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lodge_study_pieces_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lodge_study_pieces_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lodge_study_pieces_published_by_fkey"
+            columns: ["published_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lodge_study_pieces_library_item_id_fkey"
+            columns: ["library_item_id"]
+            isOneToOne: false
+            referencedRelation: "library_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lodge_positions: {
         Row: {
           created_at: string
@@ -3394,6 +3519,18 @@ export type Database = {
         Returns: Database["public"]["Tables"]["lodge_pranchas"]["Row"]
       }
       can_manage_lodge_pranchas: { Args: never; Returns: boolean }
+      can_coordinate_study_pieces: { Args: never; Returns: boolean }
+      publish_study_piece_to_library: {
+        Args: {
+          p_piece_id: string
+          p_title: string
+          p_degree: string
+          p_file_url: string
+          p_file_name?: string | null
+          p_file_size?: number | null
+        }
+        Returns: Database["public"]["Tables"]["lodge_study_pieces"]["Row"]
+      }
       is_master_admin_email: { Args: never; Returns: boolean }
       normalize_profile_masonic_degree: {
         Args: { deg: string }

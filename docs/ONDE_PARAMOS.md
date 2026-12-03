@@ -9,17 +9,17 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | b73fb9a |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** WhatsApp no Financeiro com pré-preenchimento de competência/valor a partir do saldo em aberto do cronograma de mensalidades (somente SELECT + cálculo puro; não grava contribuição). Arquivos: `whatsapp-open-dues.ts`, `whatsapp-open-dues-api.ts`, `FinancialWhatsAppPanel.tsx` (+ MVP: `whatsapp-message.ts`, contacts, aba Financeiro, policy RLS).
+**O que ficou pronto:** módulo **Estudos / Peças** (`/dashboard/estudos`): papel timbrado multipágina (logo Loja + esquadro/compasso + GOB), editor TipTap (reuso das atas), PDF/impressão, rascunhos privados por autor, coordenação (VM/Secretário/1º/2º Vigilante) comenta/aprova e publica na Biblioteca via RPC (sem abrir INSERT geral). Migrations aplicadas: `lodge_study_pieces`, `study_pieces_library_storage`. Asset: `public/gob-logo.png`.
 
 ## Banco
 
-Policy `Financial can view brothers for contact` em `public.brothers` (já aplicada no remoto).
+Tabelas `lodge_study_pieces` + `lodge_study_piece_comments` com RLS; funções `can_coordinate_study_pieces` e `publish_study_piece_to_library`; policy de storage `library/` para coordenação.
 
 ## Onde continuar
 
-Validar no app: Financeiro → WhatsApp → selecionar irmão com mensalidade em aberto e conferir competência/valor sugeridos; editar e abrir wa.me. Depois: Admitir Otacilio e Luciano com data 14/11, se ainda pendente.
+Validar no app: criar peça → PDF → enviar à coordenação → aprovar → publicar na Biblioteca com grau. Commit/push quando pedir. Prancha e Biblioteca existentes não foram alteradas além do RPC de publicação.
 
 ## Como ver isto de novo
 

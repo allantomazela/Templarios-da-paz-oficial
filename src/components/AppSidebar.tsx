@@ -23,6 +23,7 @@ import {
   QrCode,
   Link2,
   ScrollText,
+  BookOpen,
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -174,6 +175,7 @@ export function AppSidebar({ variant = 'default' }: AppSidebarProps) {
       : []),
     { name: 'Avisos', icon: Megaphone, path: '/dashboard/notices' },
     { name: 'Prancha', icon: ScrollText, path: '/dashboard/prancha' },
+    { name: 'Estudos / Peças', icon: BookOpen, path: '/dashboard/estudos' },
     { name: 'Minhas Mensagens', icon: Mail, path: '/dashboard/messages' },
     { name: 'Meus Pagamentos', icon: Wallet, path: '/dashboard/payments' },
     ...(canSeeMedia

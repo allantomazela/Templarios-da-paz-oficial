@@ -50,6 +50,8 @@ const MyMessages = lazy(() => import('@/pages/MyMessages'))
 const MyPayments = lazy(() => import('@/pages/MyPayments'))
 const LodgePranchaPage = lazy(() => import('@/pages/LodgePranchaPage'))
 const LodgePranchaNew = lazy(() => import('@/pages/LodgePranchaNew'))
+const StudyPiecesPage = lazy(() => import('@/pages/StudyPiecesPage'))
+const StudyPieceEditPage = lazy(() => import('@/pages/StudyPieceEditPage'))
 const Notices = lazy(() => import('@/pages/Notices'))
 const EssentialLinks = lazy(() => import('@/pages/EssentialLinks'))
 
@@ -241,6 +243,30 @@ const App = () => (
                 element={
                   <RoleGuard allowedRoles={['admin', 'editor', 'member']}>
                     <LodgePranchaNew />
+                  </RoleGuard>
+                }
+              />
+              <Route
+                path="estudos"
+                element={
+                  <RoleGuard allowedRoles={['admin', 'editor', 'member']}>
+                    <StudyPiecesPage />
+                  </RoleGuard>
+                }
+              />
+              <Route
+                path="estudos/nova"
+                element={
+                  <RoleGuard allowedRoles={['admin', 'editor', 'member']}>
+                    <StudyPieceEditPage />
+                  </RoleGuard>
+                }
+              />
+              <Route
+                path="estudos/:id"
+                element={
+                  <RoleGuard allowedRoles={['admin', 'editor', 'member']}>
+                    <StudyPieceEditPage />
                   </RoleGuard>
                 }
               />

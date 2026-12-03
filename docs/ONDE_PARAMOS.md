@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | (atualizado após rebase) |
+| Commit | b73fb9a |
 
 **O que ficou pronto:** WhatsApp no Financeiro com pré-preenchimento de competência/valor a partir do saldo em aberto do cronograma de mensalidades (somente SELECT + cálculo puro; não grava contribuição). Arquivos: `whatsapp-open-dues.ts`, `whatsapp-open-dues-api.ts`, `FinancialWhatsAppPanel.tsx` (+ MVP: `whatsapp-message.ts`, contacts, aba Financeiro, policy RLS).
 

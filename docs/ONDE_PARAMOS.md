@@ -8,16 +8,18 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 
 | Campo | Valor |
 |-------|--------|
-| Data | 23/11/2026 |
-| Commit | af55f06 |
+| Data | 03/12/2026 |
+| Commit | (atualizado após rebase) |
 
-**O que ficou pronto:** ponto de restauração de produção `restore-point-2026-11-23` (código `f199ae7`), branch `restore/baseline-2026-11-23`, `STABLE_COMMIT` no workflow de rollback e registro em `docs/PONTO_RESTAURACAO.md`.
+**O que ficou pronto:** WhatsApp no Financeiro com pré-preenchimento de competência/valor a partir do saldo em aberto do cronograma de mensalidades (somente SELECT + cálculo puro; não grava contribuição). Arquivos: `whatsapp-open-dues.ts`, `whatsapp-open-dues-api.ts`, `FinancialWhatsAppPanel.tsx` (+ MVP: `whatsapp-message.ts`, contacts, aba Financeiro, policy RLS).
 
-**Arquivos:** `docs/PONTO_RESTAURACAO.md`, `.github/workflows/rollback-emergency.yml`.
+## Banco
+
+Policy `Financial can view brothers for contact` em `public.brothers` (já aplicada no remoto).
 
 ## Onde continuar
 
-Novas implementações a partir deste baseline; em imprevisto, restaurar pela tag ou pelo Actions de rollback.
+Validar no app: Financeiro → WhatsApp → selecionar irmão com mensalidade em aberto e conferir competência/valor sugeridos; editar e abrir wa.me. Depois: Admitir Otacilio e Luciano com data 14/11, se ainda pendente.
 
 ## Como ver isto de novo
 

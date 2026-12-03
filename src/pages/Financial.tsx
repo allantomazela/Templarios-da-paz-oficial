@@ -91,6 +91,11 @@ const FinancialSettingsPanel = lazy(() =>
     default: m.FinancialSettingsPanel,
   })),
 )
+const FinancialWhatsAppPanel = lazy(() =>
+  import('@/components/financial/FinancialWhatsAppPanel').then((m) => ({
+    default: m.FinancialWhatsAppPanel,
+  })),
+)
 
 const FINANCIAL_TABS = [
   { value: 'overview', label: 'Dashboard' },
@@ -103,6 +108,7 @@ const FINANCIAL_TABS = [
   { value: 'agape', label: 'Fechamento Ágape' },
   { value: 'temple-sales', label: 'Vendas do Templo' },
   { value: 'contributions', label: 'Mensalidades' },
+  { value: 'whatsapp', label: 'WhatsApp' },
   { value: 'budgets', label: 'Metas e Orçamentos' },
   { value: 'planning', label: 'Planejamento' },
   { value: 'reports', label: 'Relatório' },
@@ -301,6 +307,12 @@ export default function Financial() {
         <TabsContent value="contributions">
           <FinancialTabPanel active={activeTab === 'contributions'}>
             <MembershipPayments />
+          </FinancialTabPanel>
+        </TabsContent>
+
+        <TabsContent value="whatsapp">
+          <FinancialTabPanel active={activeTab === 'whatsapp'}>
+            <FinancialWhatsAppPanel />
           </FinancialTabPanel>
         </TabsContent>
 

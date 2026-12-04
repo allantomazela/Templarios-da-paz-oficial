@@ -27,4 +27,14 @@ describe('sanitizeStudyPieceHtml', () => {
     expect(html.toLowerCase()).not.toContain('script')
     expect(html.toLowerCase()).not.toContain('onerror')
   })
+
+  it('remove classes do TipTap/prose que estouram a folha', () => {
+    const html = sanitizeStudyPieceHtml(
+      '<p class="prose text-xl" style="font-size: 48px; text-align: center">Texto</p>',
+    )
+    expect(html).toContain('Texto')
+    expect(html).not.toContain('prose')
+    expect(html).not.toContain('font-size')
+    expect(html).toContain('text-align: center')
+  })
 })

@@ -2,35 +2,52 @@ import useSiteSettingsStore from '@/stores/useSiteSettingsStore'
 import { BrandLogoImg } from '@/components/brand/BrandLogoImg'
 import { SquareAndCompassIcon } from '@/components/brand/SquareAndCompassIcon'
 import { PUBLIC_DEFAULT_LOGO_URL } from '@/lib/default-brand-assets'
+import { studyPieceLodgeDisplayName } from '@/lib/study-piece-lodge-name'
 
 /** Resolução intrínseca do brasão em `public/logo-loja-default.png` (retina). */
 const LODGE_CREST_INTRINSIC = 1024 as const
 
-/** Remove “Nº …” do título — o número já consta no brasão. */
-function lodgeDisplayName(siteTitle: string): string {
-  const cleaned = siteTitle
-    .replace(/\s*N[ºo°.]?\s*\d+\s*/gi, ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim()
-  return cleaned || 'Templários da Paz'
+interface StudyPieceLetterheadProps {
+  /**
+   * `full` — timbrado completo (1ª folha / papel em branco).
+   * `continuation` — cabeçalho enxuto nas folhas seguintes.
+   */
+  variant?: 'full' | 'continuation'
 }
 
 /**
  * Timbrado da folha de Estudos/Peças.
- * Brasão oficial + Esquadro e Compasso, sem adornos decorativos.
+ * Brasão oficial + Esquadro e Compasso na variante completa;
+ * linha de continuação nas demais folhas.
  */
-export function StudyPieceLetterhead() {
+export function StudyPieceLetterhead({
+  variant = 'full',
+}: StudyPieceLetterheadProps) {
   const { contact, siteTitle } = useSiteSettingsStore()
-  const lodgeName = lodgeDisplayName(siteTitle.trim())
+  const lodgeName = studyPieceLodgeDisplayName(siteTitle.trim())
   const city = contact.city?.trim() || 'Botucatu – SP'
 
+  if (variant === 'continuation') {
+    return (
+      <header className="study-piece-letterhead study-piece-letterhead-continuation">
+        <div className="study-piece-continuation-row">
+          <p className="study-piece-continuation-name">{lodgeName}</p>
+          <p className="study-piece-continuation-oriens">
+            Oriente de {city} · GOB
+          </p>
+        </div>
+        <div className="study-piece-continuation-rule" aria-hidden />
+      </header>
+    )
+  }
+
   return (
-    <header className="study-piece-letterhead mb-5 print:mb-4">
-      <p className="study-piece-letterhead-motto text-center mt-1 mb-1 print:mt-1 print:mb-1">
+    <header className="study-piece-letterhead">
+      <p className="study-piece-letterhead-motto text-center">
         Sabedoria · Força · Beleza
       </p>
 
-      <div className="flex items-center gap-2 sm:gap-3 px-1">
+      <div className="flex items-center gap-2 sm:gap-3 px-1 min-w-0">
         <div className="study-piece-letterhead-crest flex-shrink-0 flex items-center justify-center">
           <BrandLogoImg
             logoUrl={PUBLIC_DEFAULT_LOGO_URL}

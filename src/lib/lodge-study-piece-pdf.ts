@@ -88,7 +88,9 @@ export async function exportStudyPiecePagesToPdf(
 ): Promise<Blob> {
   await waitForImages(root)
   const pages = Array.from(
-    root.querySelectorAll<HTMLElement>('.study-piece-page'),
+    root.querySelectorAll<HTMLElement>(
+      '.study-piece-page:not(.study-piece-page-probe)',
+    ),
   )
   if (pages.length === 0) {
     throw new Error('Nenhuma página para exportar.')

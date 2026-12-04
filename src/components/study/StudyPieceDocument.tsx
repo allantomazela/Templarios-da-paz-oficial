@@ -1,6 +1,8 @@
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { StudyPieceLetterhead } from '@/components/study/StudyPieceLetterhead'
 import { StudyPieceFooter } from '@/components/study/StudyPieceFooter'
 import { sanitizeStudyPieceHtml } from '@/lib/lodge-study-piece-html'
+import { paginateStudyPieceHtml } from '@/lib/lodge-study-piece-paginate'
 
 interface StudyPieceDocumentProps {
   title?: string
@@ -11,9 +13,30 @@ interface StudyPieceDocumentProps {
 }
 
 function BlankPageBody() {
+  return <div className="study-piece-blank-body" aria-hidden />
+}
+
+function StudyPiecePageShell({
+  children,
+  probe = false,
+}: {
+  children: ReactNode
+  probe?: boolean
+}) {
   return (
-    <div className="flex-1 min-h-[180mm] print:min-h-[200mm]" aria-hidden />
+    <article
+      className={
+        probe ? 'study-piece-page study-piece-page-probe' : 'study-piece-page'
+      }
+      aria-hidden={probe || undefined}
+    >
+      {children}
+    </article>
   )
+}
+
+function pageNumberLabel(index: number, total: number): string {
+  return total > 1 ? `${index + 1} / ${total}` : `${index + 1}`
 }
 
 export function StudyPieceDocument({
@@ -22,40 +45,120 @@ export function StudyPieceDocument({
   bodyHtml = '',
   blankPages = 0,
 }: StudyPieceDocumentProps) {
+  const safeHtml = useMemo(
+    () => sanitizeStudyPieceHtml(bodyHtml),
+    [bodyHtml],
+  )
+  const [bodyPages, setBodyPages] = useState<string[]>([
+    safeHtml || '<p></p>',
+  ])
+  const probeBodyFirstRef = useRef<HTMLDivElement>(null)
+  const probeBodyNextRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    if (blankPages > 0) return
+
+    const firstSlot = probeBodyFirstRef.current
+    const nextSlot = probeBodyNextRef.current
+    if (!firstSlot || !nextSlot) return
+
+    const widthPx = firstSlot.clientWidth
+    const firstMax = firstSlot.clientHeight
+    const nextMax = nextSlot.clientHeight
+    if (widthPx < 40 || firstMax < 40) {
+      setBodyPages([safeHtml || '<p></p>'])
+      return
+    }
+
+    const firstBatch = paginateStudyPieceHtml({
+      html: safeHtml || '<p></p>',
+      maxBodyHeightPx: firstMax,
+      widthPx,
+    })
+
+    if (firstBatch.length <= 1) {
+      setBodyPages(firstBatch)
+      return
+    }
+
+    const [firstPage, ...restHtmlParts] = firstBatch
+    const remainderHtml = restHtmlParts.join('')
+    const restPages = paginateStudyPieceHtml({
+      html: remainderHtml,
+      maxBodyHeightPx: nextMax,
+      widthPx,
+    })
+    setBodyPages([firstPage, ...restPages])
+  }, [blankPages, safeHtml, title, authorName])
+
   if (blankPages > 0) {
     return (
-      <div className="study-piece-document space-y-6">
+      <div className="study-piece-document">
         {Array.from({ length: blankPages }, (_, index) => (
-          <article
-            key={`blank-${index}`}
-            className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none flex flex-col"
-          >
-            <StudyPieceLetterhead />
+          <StudyPiecePageShell key={`blank-${index}`}>
+            <StudyPieceLetterhead variant="full" />
             <BlankPageBody />
             <StudyPieceFooter
-              pageLabel={`Folha ${index + 1} de ${blankPages}`}
+              authorName={authorName}
+              showClosing
+              pageNumber={pageNumberLabel(index, blankPages)}
             />
-          </article>
+          </StudyPiecePageShell>
         ))}
       </div>
     )
   }
 
-  const safeHtml = sanitizeStudyPieceHtml(bodyHtml)
+  const total = bodyPages.length
 
   return (
     <div className="study-piece-document">
-      <article className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none flex flex-col">
-        <StudyPieceLetterhead />
-        {title ? (
-          <h1 className="study-piece-title">{title}</h1>
-        ) : null}
-        <div
-          className="study-piece-body flex-1 max-w-none"
-          dangerouslySetInnerHTML={{ __html: safeHtml || '<p></p>' }}
-        />
-        <StudyPieceFooter authorName={authorName} />
-      </article>
+      {/* Sondas: 1ª folha (timbrado + título + fechamento) e folha seguinte. */}
+      <div className="study-piece-paginate-probe" aria-hidden>
+        <StudyPiecePageShell probe>
+          <StudyPieceLetterhead variant="full" />
+          {title ? <h1 className="study-piece-title">{title}</h1> : null}
+          <div ref={probeBodyFirstRef} className="study-piece-body" />
+          <StudyPieceFooter
+            authorName={authorName}
+            showClosing
+            pageNumber="1"
+          />
+        </StudyPiecePageShell>
+        <StudyPiecePageShell probe>
+          <StudyPieceLetterhead variant="continuation" />
+          <div ref={probeBodyNextRef} className="study-piece-body" />
+          <StudyPieceFooter
+            authorName={authorName}
+            showClosing
+            pageNumber="2 / 2"
+          />
+        </StudyPiecePageShell>
+      </div>
+
+      {bodyPages.map((chunk, index) => {
+        const isFirst = index === 0
+        const isLast = index === total - 1
+        return (
+          <StudyPiecePageShell key={`page-${index}`}>
+            <StudyPieceLetterhead
+              variant={isFirst ? 'full' : 'continuation'}
+            />
+            {isFirst && title ? (
+              <h1 className="study-piece-title">{title}</h1>
+            ) : null}
+            <div
+              className="study-piece-body"
+              dangerouslySetInnerHTML={{ __html: chunk || '<p></p>' }}
+            />
+            <StudyPieceFooter
+              authorName={authorName}
+              showClosing={isLast}
+              pageNumber={pageNumberLabel(index, total)}
+            />
+          </StudyPiecePageShell>
+        )
+      })}
     </div>
   )
 }

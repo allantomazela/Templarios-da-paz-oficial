@@ -552,7 +552,7 @@ export default function StudyPieceEditPage() {
         <CardHeader>
           <CardTitle>Pré-visualização timbrada</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           <div id="study-piece-print-container" ref={printRef}>
             <StudyPieceDocument
               title={title || 'Sem título'}

@@ -20,7 +20,7 @@ export function StudyPieceEditor({
       <RichTextEditor
         content={content}
         onChange={onChange}
-        placeholder="Escreva a peça de trabalho aqui. Use títulos, listas e alinhamento conforme necessário..."
+        placeholder="Escreva a peça em prosa contínua. Na pré-visualização o texto segue ABNT (Times 12pt, justificado, recuo de parágrafo)."
       />
     </div>
   )

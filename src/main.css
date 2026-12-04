@@ -309,8 +309,7 @@ body {
   #membership-open-report-container,
   #membership-paid-by-brother-report-container,
   #membership-status-report-container,
-  #temple-sales-report-container,
-  #study-piece-print-container {
+  #temple-sales-report-container {
     position: absolute;
     left: 0;
     top: 0;
@@ -318,6 +317,21 @@ body {
     min-height: 297mm;
     margin: 0;
     padding: 15mm 20mm;
+    background: white !important;
+    color: black !important;
+    z-index: 9999;
+    box-sizing: border-box;
+  }
+
+  /* Peça: a margem ABNT fica em .study-piece-page (não duplicar padding aqui). */
+  #study-piece-print-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
     background: white !important;
     color: black !important;
     z-index: 9999;
@@ -750,14 +764,91 @@ body {
 
 /*
  * Timbrado Estudos/Peças — cores do brasão oficial (bordô + ouro)
- * e corpo alinhado à ABNT NBR 14724 (Times 12pt, 1,5, justificado).
- * Isola do tema global (`p/h* { color: branco }`) para a folha A4.
+ * e folha A4 com margens/tipografia ABNT NBR 14724.
+ * Isola do tema global (`p/h* { color: branco }`).
  */
+.study-piece-document {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.study-piece-document + .study-piece-document,
+.study-piece-document .study-piece-page + .study-piece-page {
+  margin-top: 1.5rem;
+}
+
 .study-piece-page {
   --study-piece-burgundy: #5b0303;
   --study-piece-gold: #c4a035;
   --study-piece-ink: #1a140c;
   --study-piece-cream: #fbf6ea;
+  /* ABNT NBR 14724: superior/esquerda 3 cm; inferior/direita 2 cm.
+     Altura/largura fixas A4 — o rodapé fica na base (grid). */
+  width: 210mm;
+  max-width: 210mm;
+  min-width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  margin: 0 auto;
+  padding: 3cm 2cm 2cm 3cm;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--study-piece-ink);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'letterhead'
+    'title'
+    'body'
+    'footer';
+  overflow: hidden;
+  overflow-wrap: break-word;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e5e0d6;
+}
+
+.study-piece-page > .study-piece-letterhead {
+  grid-area: letterhead;
+}
+
+.study-piece-page > .study-piece-title {
+  grid-area: title;
+}
+
+.study-piece-page > .study-piece-body,
+.study-piece-page > .study-piece-blank-body {
+  grid-area: body;
+  min-height: 0;
+}
+
+.study-piece-page > .study-piece-footer {
+  grid-area: footer;
+  align-self: end;
+}
+
+.study-piece-page *,
+.study-piece-page *::before,
+.study-piece-page *::after {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.study-piece-blank-body {
+  width: 100%;
+  min-height: 0;
+}
+
+.study-piece-paginate-probe {
+  position: absolute;
+  left: -99999px;
+  top: 0;
+  width: 210mm;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .study-piece-letterhead,
@@ -772,7 +863,11 @@ body {
 }
 
 .study-piece-letterhead {
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
   padding: 0.25rem 0.35rem 0.4rem;
+  margin: 0 0 0.75rem 0;
   border: 1.5px solid var(--study-piece-gold);
   box-shadow: inset 0 0 0 1px rgba(91, 3, 3, 0.12);
   background:
@@ -782,6 +877,55 @@ body {
       #ffffff 48%,
       #ffffff 100%
     );
+}
+
+.study-piece-letterhead > .flex {
+  min-width: 0;
+}
+
+/* Cabeçalho enxuto — folhas 2+ da peça */
+.study-piece-letterhead-continuation {
+  padding: 0.15rem 0 0.35rem;
+  margin: 0 0 0.55rem 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.study-piece-continuation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  min-width: 0;
+}
+
+.study-piece-continuation-name {
+  margin: 0 !important;
+  color: var(--study-piece-burgundy) !important;
+  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif !important;
+  font-size: 10pt !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  text-indent: 0 !important;
+}
+
+.study-piece-continuation-oriens {
+  margin: 0 !important;
+  color: var(--study-piece-ink) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  font-size: 9pt !important;
+  font-style: italic !important;
+  text-indent: 0 !important;
+}
+
+.study-piece-continuation-rule {
+  width: 100%;
+  height: 1px;
+  margin-top: 0.35rem;
+  background: var(--study-piece-gold);
 }
 
 .study-piece-letterhead .study-piece-ornament,
@@ -910,14 +1054,28 @@ body {
   font-family: 'Times New Roman', Times, Georgia, serif !important;
   font-size: 14pt !important;
   font-weight: 700 !important;
-  letter-spacing: 0.04em;
-  line-height: 1.3 !important;
-  text-align: center;
-  text-transform: uppercase;
-  margin: 1.1rem 0 1.35rem 0 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  text-indent: 0 !important;
+  margin: 0 0 18pt 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
-/* Corpo ABNT NBR 14724: Times 12pt, 1,5, justificado, recuo 1,25cm */
+/* Corpo ABNT NBR 14724: Times 12pt, entrelinha 1,5, justificado, recuo 1,25cm */
+.study-piece-page .study-piece-body {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
 .study-piece-page .study-piece-body,
 .study-piece-page .study-piece-body p,
 .study-piece-page .study-piece-body li,
@@ -934,16 +1092,20 @@ body {
   font-family: 'Times New Roman', Times, Georgia, serif !important;
   letter-spacing: normal !important;
   line-height: 1.5 !important;
+  max-width: 100% !important;
 }
 
 .study-piece-page .study-piece-body p {
-  margin: 0 0 0 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
   font-size: 12pt !important;
   font-weight: 400 !important;
   text-align: justify !important;
   text-indent: 1.25cm !important;
   text-transform: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .study-piece-page .study-piece-body h1,
@@ -956,6 +1118,7 @@ body {
   text-indent: 0 !important;
   margin: 12pt 0 6pt 0 !important;
   line-height: 1.5 !important;
+  overflow-wrap: break-word;
 }
 
 .study-piece-page .study-piece-body h1 {
@@ -979,16 +1142,18 @@ body {
   padding: 0 !important;
   color: var(--study-piece-ink) !important;
   text-align: justify;
+  list-style-position: outside;
 }
 
 .study-piece-page .study-piece-body li {
   font-size: 12pt !important;
   text-indent: 0 !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
 .study-piece-page .study-piece-body blockquote {
-  margin: 6pt 0 6pt 1.25cm !important;
+  margin: 6pt 0 6pt 4cm !important;
   padding: 0 !important;
   font-size: 10pt !important;
   line-height: 1.5 !important;
@@ -996,26 +1161,43 @@ body {
   text-indent: 0 !important;
 }
 
-/* Rodapé: autor + local + data E∴V∴ */
+.study-piece-page .study-piece-body a {
+  color: var(--study-piece-ink) !important;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+/* Rodapé: fechamento central + número no canto inferior direito */
 .study-piece-page .study-piece-footer {
-  margin-top: auto;
-  padding-top: 1.5rem;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding-top: 10pt;
+  padding-bottom: 2pt;
+  min-height: 28pt;
   text-align: center;
   font-family: 'Times New Roman', Times, Georgia, serif !important;
   color: var(--study-piece-ink) !important;
+}
+
+.study-piece-page .study-piece-footer-closing {
+  padding-bottom: 14pt;
+}
+
+.study-piece-page .study-piece-footer-closing-spacer {
+  min-height: 4pt;
 }
 
 .study-piece-page .study-piece-footer-rule {
   width: 42%;
   max-width: 9rem;
   height: 1px;
-  margin: 0 auto 0.85rem;
+  margin: 0 auto 0.75rem;
   background: var(--study-piece-gold);
 }
 
 .study-piece-page .study-piece-footer-author,
-.study-piece-page .study-piece-footer-place-date,
-.study-piece-page .study-piece-footer-page {
+.study-piece-page .study-piece-footer-place-date {
   margin: 0 !important;
   color: var(--study-piece-ink) !important;
   font-family: 'Times New Roman', Times, Georgia, serif !important;
@@ -1036,13 +1218,43 @@ body {
   font-style: italic;
 }
 
-.study-piece-page .study-piece-footer-page {
-  margin-top: 0.45rem !important;
-  font-size: 9pt !important;
-  color: #4a4035 !important;
+.study-piece-page .study-piece-footer-page-number {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--study-piece-ink) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  font-size: 10pt !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  text-align: right !important;
+  text-indent: 0 !important;
+  text-transform: none !important;
 }
 
 @media print {
+  .study-piece-page {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 3cm 2cm 2cm 3cm !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: grid !important;
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  }
+
+  .study-piece-paginate-probe,
+  .study-piece-page-probe {
+    display: none !important;
+  }
+
   .study-piece-page .study-piece-title {
     font-size: 14pt !important;
   }
@@ -1065,6 +1277,16 @@ body {
 
   .study-piece-page .study-piece-footer-place-date {
     font-size: 11pt !important;
+  }
+
+  .study-piece-page .study-piece-footer-page-number {
+    font-size: 10pt !important;
+  }
+
+  .study-piece-letterhead-continuation {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 }
 

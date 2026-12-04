@@ -9,17 +9,21 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | a813afa |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** correção de tipagem do CI para Estudos/Peças — tabelas/RPC em `supabase/types.ts` e uso de `user.profile?.full_name` em `StudyPieceEditPage.tsx`.
+**O que ficou pronto:** redesign do timbrado de Estudos/Peças — brasão oficial em `public/logo-loja-default.png` (circular, fundo transparente), cabeçalho só com logo da Loja + tipografia + texto “Grande Oriente do Brasil” (sem selos GOB/Esquadro duplicados).
+
+**Arquivos principais:** `src/components/study/StudyPieceLetterhead.tsx`, `public/logo-loja-default.png`, `src/pages/StudyPiecesPage.tsx`.
 
 ## Banco
 
-Sem mudança de banco nesta correção.
+Sem mudança de banco.
 
 ## Onde continuar
 
-Validar build CI e fluxo Estudos/Peças no app.
+1. Conferir preview/PDF/impressão em Estudos/Peças.
+2. Se a logo antiga ainda aparecer, atualizar ou limpar a URL em Configurações → Logo (o `logo_url` do settings sobrescreve o default local).
+3. Commit quando aprovado.
 
 ## Como ver isto de novo
 

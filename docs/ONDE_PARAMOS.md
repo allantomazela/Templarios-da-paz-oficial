@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | 6d8a02a |
 
 **O que ficou pronto:** timbrado de Estudos/Peças — brasão correto substituído (`logo-loja-default.png`), removida repetição do “Nº 3969” no texto, adornos SVG refinados (louro, micro esquadro, colunas e cantoneiras).
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar preview/PDF e fazer commit/push quando aprovado.
+Validar preview/PDF do cabeçalho; reutilizar o bloco ornamental em outros impressos se desejado.
 
 ## Como ver isto de novo
 

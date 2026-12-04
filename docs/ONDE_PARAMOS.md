@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | `b6b27a6` |
 
 **O que ficou pronto:** editor TipTap próprio de Estudos/Peças com tipografia ABNT na área de escrita, toolbar formal (seção, citação, justificar) e desacoplado do editor de Atas.
 

@@ -52,6 +52,7 @@ const LodgePranchaPage = lazy(() => import('@/pages/LodgePranchaPage'))
 const LodgePranchaNew = lazy(() => import('@/pages/LodgePranchaNew'))
 const StudyPiecesPage = lazy(() => import('@/pages/StudyPiecesPage'))
 const StudyPieceEditPage = lazy(() => import('@/pages/StudyPieceEditPage'))
+const OradorPage = lazy(() => import('@/pages/OradorPage'))
 const Notices = lazy(() => import('@/pages/Notices'))
 const EssentialLinks = lazy(() => import('@/pages/EssentialLinks'))
 
@@ -183,6 +184,14 @@ const App = () => (
                 element={
                   <RoleGuard allowedRoles={['admin', 'editor']} requiredModule="chancellor">
                     <Chancellor />
+                  </RoleGuard>
+                }
+              />
+              <Route
+                path="orador"
+                element={
+                  <RoleGuard allowedRoles={['admin', 'editor', 'member']}>
+                    <OradorPage />
                   </RoleGuard>
                 }
               />

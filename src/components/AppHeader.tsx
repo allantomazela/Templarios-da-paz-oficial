@@ -104,6 +104,8 @@ export function AppHeader() {
     if (path.includes('/dashboard/secretariat')) return 'Secretaria'
     if (path.includes('/dashboard/financial')) return 'Financeiro'
     if (path.includes('/dashboard/chancellor')) return 'Chanceler'
+    if (path.includes('/dashboard/orador')) return 'Orador'
+    if (path.includes('/dashboard/estudos')) return 'Estudos / Peças'
     if (path.includes('/dashboard/agenda')) return 'Agenda'
     if (path.includes('/dashboard/library')) return 'Biblioteca Virtual'
     if (path.includes('/dashboard/links')) return 'Links Essenciais'

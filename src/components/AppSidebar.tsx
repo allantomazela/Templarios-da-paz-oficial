@@ -24,6 +24,7 @@ import {
   Link2,
   ScrollText,
   BookOpen,
+  Scale,
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -160,6 +161,7 @@ export function AppSidebar({ variant = 'default' }: AppSidebarProps) {
     ...(canAccessModule('chancellor') || isMasterAdmin
       ? [{ name: 'Chanceler', icon: ShieldCheck, path: '/dashboard/chancellor' }]
       : []),
+    { name: 'Orador', icon: Scale, path: '/dashboard/orador' },
     ...(canSeeReports
       ? [{ name: 'Relatórios', icon: FileBarChart, path: '/dashboard/reports' }]
       : []),

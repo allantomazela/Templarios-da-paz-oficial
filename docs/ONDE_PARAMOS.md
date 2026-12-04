@@ -9,19 +9,19 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | `b6b27a6` |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** editor TipTap próprio de Estudos/Peças com tipografia ABNT na área de escrita, toolbar formal (seção, citação, justificar) e desacoplado do editor de Atas.
+**O que ficou pronto:** e-mail do digest semanal do Orador via Resend (`run-orador-digest` + `queue_orador_digest_emails`); o botão Enviar resumo dispara notificação in-app e fila de e-mails.
 
-**Arquivos:** `StudyPieceRichTextEditor.tsx`, `StudyPieceEditor.tsx`, `main.css`.
+**Arquivos:** `run-orador-digest/`, `20261204190000_orador_digest_email_queue.sql`, `OradorDigestPanel.tsx`.
 
 ## Banco
 
-Sem mudança de banco.
+Migration `20261204190000_orador_digest_email_queue.sql` aplicada; edge function `run-orador-digest` publicada (`verify_jwt=false`).
 
 ## Onde continuar
 
-Validar o novo editor na tela de edição da peça. Commit/push quando pedir.
+Validar “Enviar resumo” / “Reenviar” e conferir e-mail + Minhas Mensagens. Commit/push quando pedir (há várias alterações locais do módulo Orador).
 
 ## Como ver isto de novo
 

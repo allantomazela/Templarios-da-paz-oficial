@@ -34,10 +34,10 @@ export function isDirectoratePosition(
 /** Mapeamento de permissões por cargo */
 export const POSITION_PERMISSIONS: Record<LodgePositionType, string[]> = {
   veneravel_mestre: ['*'],
-  secretario: ['secretariat', 'agenda', 'library', 'agape', 'temple_sales'],
+  secretario: ['secretariat', 'agenda', 'library', 'agape', 'temple_sales', 'orador'],
   chanceler: ['chancellor', 'agenda', 'agape', 'temple_sales'],
   tesoureiro: ['financial', 'agape', 'temple_sales'],
-  orador: ['reports', 'agape'],
+  orador: ['reports', 'agape', 'orador'],
   mestre_banquete: ['agape', 'temple_sales'],
   hospitaleiro: ['temple_sales'],
   primeiro_vigilante: [],

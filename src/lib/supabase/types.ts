@@ -2597,6 +2597,150 @@ export type Database = {
         }
         Relationships: []
       }
+      orador_digest_runs: {
+        Row: {
+          id: string
+          week_start: string
+          source: string
+          notified_count: number
+          speeches_count: number
+          laws_count: number
+          created_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          week_start: string
+          source: string
+          notified_count?: number
+          speeches_count?: number
+          laws_count?: number
+          created_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          week_start?: string
+          source?: string
+          notified_count?: number
+          speeches_count?: number
+          laws_count?: number
+          created_at?: string
+          created_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orador_digest_runs_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orador_laws: {
+        Row: {
+          id: string
+          title: string
+          category: string
+          degree: string
+          body_html: string | null
+          file_url: string | null
+          file_name: string | null
+          file_size: number | null
+          uploaded_by: string
+          author_name: string
+          status: string
+          published_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          category?: string
+          degree: string
+          body_html?: string | null
+          file_url?: string | null
+          file_name?: string | null
+          file_size?: number | null
+          uploaded_by: string
+          author_name: string
+          status?: string
+          published_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          category?: string
+          degree?: string
+          body_html?: string | null
+          file_url?: string | null
+          file_name?: string | null
+          file_size?: number | null
+          uploaded_by?: string
+          author_name?: string
+          status?: string
+          published_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orador_laws_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orador_speeches: {
+        Row: {
+          id: string
+          title: string
+          body_html: string
+          author_id: string
+          author_name: string
+          status: string
+          published_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          body_html?: string
+          author_id: string
+          author_name: string
+          status?: string
+          published_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          body_html?: string
+          author_id?: string
+          author_name?: string
+          status?: string
+          published_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orador_speeches_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string
@@ -3380,6 +3524,22 @@ export type Database = {
       can_manage_chancellor_data: {
         Args: { p_user_id: string }
         Returns: boolean
+      }
+      can_manage_orador_content: {
+        Args: Record<string, never>
+        Returns: boolean
+      }
+      can_access_orador_law_degree: {
+        Args: { p_law_degree: string }
+        Returns: boolean
+      }
+      current_user_masonic_degree: {
+        Args: Record<string, never>
+        Returns: string
+      }
+      send_orador_weekly_digest: {
+        Args: { p_source?: string; p_force?: boolean }
+        Returns: number
       }
       apply_lodge_material_movement: {
         Args: {

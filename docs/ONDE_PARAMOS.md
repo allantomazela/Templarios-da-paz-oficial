@@ -9,11 +9,11 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | e3da245 |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** timbrado ornamental de Estudos/Peças — brasão 1024px + Esquadro e Compasso, tipografia Palatino, lema Sabedoria/Força/Beleza, colunas, filetes e cantoneiras maçônicas; fundo do PNG do esquadro transparente.
+**O que ficou pronto:** timbrado de Estudos/Peças — brasão correto substituído (`logo-loja-default.png`), removida repetição do “Nº 3969” no texto, adornos SVG refinados (louro, micro esquadro, colunas e cantoneiras).
 
-**Arquivos principais:** `StudyPieceLetterhead.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `main.css` (bloco `.study-piece-letterhead`), `public/logo-loja-default.png`, `public/esquadro-compasso.png`.
+**Arquivos principais:** `public/logo-loja-default.png`, `StudyPieceLetterhead.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `main.css`.
 
 ## Banco
 
@@ -21,8 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-1. Validar preview/PDF/impressão do novo cabeçalho.
-2. Se quiser, reutilizar o mesmo bloco ornamental em outros impressos oficiais.
+Validar preview/PDF e fazer commit/push quando aprovado.
 
 ## Como ver isto de novo
 

@@ -801,17 +801,8 @@ body {
   text-transform: uppercase !important;
 }
 
-.study-piece-letterhead-number {
-  margin: 0.15rem 0 0 !important;
-  color: #8a7038 !important;
-  font-size: 11px !important;
-  font-weight: 700;
-  letter-spacing: 0.2em !important;
-  text-indent: 0.2em;
-}
-
 .study-piece-letterhead-oriens {
-  margin: 0.25rem 0 0 !important;
+  margin: 0.35rem 0 0 !important;
   color: #1a140c !important;
   font-size: 11px !important;
   font-style: italic;
@@ -888,7 +879,6 @@ body {
     font-size: 7.5pt !important;
   }
 
-  .study-piece-letterhead-number,
   .study-piece-letterhead-oriens {
     font-size: 9pt !important;
   }

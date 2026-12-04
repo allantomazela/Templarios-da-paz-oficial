@@ -12,14 +12,22 @@ import {
 /** Resolução intrínseca do brasão em `public/logo-loja-default.png` (retina). */
 const LODGE_CREST_INTRINSIC = 1024 as const
 
+/** Remove “Nº …” do título — o número já consta no brasão. */
+function lodgeDisplayName(siteTitle: string): string {
+  const cleaned = siteTitle
+    .replace(/\s*N[ºo°.]?\s*\d+\s*/gi, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  return cleaned || 'Templários da Paz'
+}
+
 /**
  * Timbrado ornamental da folha de Estudos/Peças.
- * Brasão da Loja + Esquadro e Compasso, tipografia clássica e adornos maçônicos.
- * Usa o brasão oficial empacotado (1024px) para nitidez em tela/PDF/impressão.
+ * Brasão oficial + Esquadro e Compasso, tipografia clássica e adornos maçônicos.
  */
 export function StudyPieceLetterhead() {
   const { contact, siteTitle } = useSiteSettingsStore()
-  const lodgeName = siteTitle.trim() || 'Templários da Paz'
+  const lodgeName = lodgeDisplayName(siteTitle.trim())
   const city = contact.city?.trim() || 'Botucatu – SP'
 
   return (
@@ -59,7 +67,6 @@ export function StudyPieceLetterhead() {
             Augusta e Respeitável Loja Simbólica
           </p>
           <p className="study-piece-letterhead-name">{lodgeName}</p>
-          <p className="study-piece-letterhead-number">Nº 3969</p>
           <p className="study-piece-letterhead-oriens">
             Oriente de {city}
           </p>

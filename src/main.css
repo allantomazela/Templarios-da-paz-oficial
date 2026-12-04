@@ -291,7 +291,9 @@ body {
   #visitor-certificate-container,
   #visitor-certificate-container *,
   #visitor-certificate-dialog-container,
-  #visitor-certificate-dialog-container * {
+  #visitor-certificate-dialog-container *,
+  #study-piece-print-container,
+  #study-piece-print-container * {
     visibility: visible;
   }
 
@@ -307,7 +309,8 @@ body {
   #membership-open-report-container,
   #membership-paid-by-brother-report-container,
   #membership-status-report-container,
-  #temple-sales-report-container {
+  #temple-sales-report-container,
+  #study-piece-print-container {
     position: absolute;
     left: 0;
     top: 0;
@@ -761,7 +764,7 @@ body {
 }
 
 .study-piece-letterhead {
-  padding: 0.35rem 0.4rem 0.55rem;
+  padding: 0.2rem 0.3rem 0.35rem;
   border: 1px solid #c4b089;
   background:
     linear-gradient(180deg, #fbf8f1 0%, #ffffff 42%, #ffffff 100%);
@@ -774,72 +777,72 @@ body {
 .study-piece-letterhead-motto {
   margin: 0 !important;
   color: #8a7038 !important;
-  font-size: 9px !important;
+  font-size: 7.5px !important;
   font-weight: 600;
-  letter-spacing: 0.28em !important;
-  text-indent: 0.28em;
+  letter-spacing: 0.22em !important;
+  text-indent: 0.22em;
   text-transform: uppercase !important;
 }
 
 .study-piece-letterhead-eyebrow {
-  margin: 0 0 0.2rem !important;
+  margin: 0 0 0.1rem !important;
   color: #5b0303 !important;
-  font-size: 9px !important;
+  font-size: 7.5px !important;
   font-weight: 600;
-  letter-spacing: 0.16em !important;
-  text-indent: 0.16em;
+  letter-spacing: 0.12em !important;
+  text-indent: 0.12em;
   text-transform: uppercase !important;
 }
 
 .study-piece-letterhead-name {
   margin: 0 !important;
   color: #5b0303 !important;
-  font-size: 1.15rem !important;
+  font-size: 0.95rem !important;
   font-weight: 700;
-  line-height: 1.15 !important;
-  letter-spacing: 0.06em !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
 }
 
 .study-piece-letterhead-oriens {
-  margin: 0.35rem 0 0 !important;
+  margin: 0.2rem 0 0 !important;
   color: #1a140c !important;
-  font-size: 11px !important;
+  font-size: 10px !important;
   font-style: italic;
 }
 
 .study-piece-letterhead-auspices {
-  margin: 0.35rem 0 0 !important;
+  margin: 0.2rem 0 0 !important;
   color: #5b0303 !important;
-  font-size: 9px !important;
+  font-size: 7.5px !important;
   font-weight: 600;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
 }
 
 .study-piece-letterhead-crest {
-  width: 6.5rem;
-  height: 6.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
 }
 
 .study-piece-letterhead-symbol {
-  width: 5.25rem;
-  height: 5.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 @media (max-width: 640px) {
   .study-piece-letterhead-crest {
-    width: 4.75rem;
-    height: 4.75rem;
+    width: 3.5rem;
+    height: 3.5rem;
   }
 
   .study-piece-letterhead-symbol {
-    width: 3.75rem;
-    height: 3.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .study-piece-letterhead-name {
-    font-size: 0.95rem !important;
+    font-size: 0.8rem !important;
   }
 
   .study-piece-letterhead .study-piece-column-mark {
@@ -860,27 +863,27 @@ body {
   }
 
   .study-piece-letterhead-crest {
-    width: 24mm;
-    height: 24mm;
+    width: 18mm;
+    height: 18mm;
   }
 
   .study-piece-letterhead-symbol {
-    width: 20mm;
-    height: 20mm;
+    width: 15mm;
+    height: 15mm;
   }
 
   .study-piece-letterhead-name {
-    font-size: 13pt !important;
+    font-size: 11pt !important;
   }
 
   .study-piece-letterhead-motto,
   .study-piece-letterhead-eyebrow,
   .study-piece-letterhead-auspices {
-    font-size: 7.5pt !important;
+    font-size: 6.5pt !important;
   }
 
   .study-piece-letterhead-oriens {
-    font-size: 9pt !important;
+    font-size: 8pt !important;
   }
 }
 
@@ -900,6 +903,46 @@ body {
   font-style: italic;
 }
 
+/* Isola o corpo do tema dark / tipografia global (p branco). */
+.study-piece-page .study-piece-body,
+.study-piece-page .study-piece-body p,
+.study-piece-page .study-piece-body li,
+.study-piece-page .study-piece-body h1,
+.study-piece-page .study-piece-body h2,
+.study-piece-page .study-piece-body h3,
+.study-piece-page .study-piece-body span,
+.study-piece-page .study-piece-body strong,
+.study-piece-page .study-piece-body em,
+.study-piece-page .study-piece-body u,
+.study-piece-page .study-piece-body blockquote,
+.study-piece-page .study-piece-body a {
+  color: #1a140c !important;
+  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+
+.study-piece-page .study-piece-body p {
+  margin: 0 0 0.75em 0 !important;
+  font-size: 11.5pt !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+}
+
+.study-piece-page .study-piece-body h1,
+.study-piece-page .study-piece-body h2,
+.study-piece-page .study-piece-body h3 {
+  color: #5b0303 !important;
+  font-weight: 700 !important;
+  margin: 0.9em 0 0.4em 0 !important;
+}
+
+.study-piece-page .study-piece-body ul,
+.study-piece-page .study-piece-body ol {
+  margin: 0 0 0.75em 1.25em !important;
+  color: #1a140c !important;
+}
+
 @media print {
   .study-piece-page .study-piece-title {
     font-size: 12pt !important;
@@ -907,6 +950,11 @@ body {
 
   .study-piece-page .study-piece-author {
     font-size: 10pt !important;
+  }
+
+  .study-piece-page .study-piece-body,
+  .study-piece-page .study-piece-body * {
+    color: #1a140c !important;
   }
 }
 

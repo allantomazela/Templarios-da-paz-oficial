@@ -8,12 +8,12 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 
 | Campo | Valor |
 |-------|--------|
-| Data | 03/12/2026 |
-| Commit | 6d8a02a |
+| Data | 04/12/2026 |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** timbrado de Estudos/Peças — brasão correto substituído (`logo-loja-default.png`), removida repetição do “Nº 3969” no texto, adornos SVG refinados (louro, micro esquadro, colunas e cantoneiras).
+**O que ficou pronto:** após `git pull` do remoto (timbrado ornamental), correção de Estudos/Peças: cabeçalho menor; corpo do preview com cor forçada (não some no tema dark); impressão via `#study-piece-print-container` na whitelist de `main.css` + `LODGE_STUDY_PIECE_PRINT_STYLE` reforçado.
 
-**Arquivos principais:** `public/logo-loja-default.png`, `StudyPieceLetterhead.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `main.css`.
+**Arquivos:** `main.css`, `lodge-study-piece-print-style.ts`, `StudyPieceDocument.tsx`, `StudyPieceLetterhead.tsx`, `StudyPieceEditPage.tsx`, `StudyPiecesPage.tsx`.
 
 ## Banco
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar preview/PDF do cabeçalho; reutilizar o bloco ornamental em outros impressos se desejado.
+Validar no app: digitar no editor → ver no timbrado → Imprimir / PDF. Depois commit/push se estiver ok.
 
 ## Como ver isto de novo
 

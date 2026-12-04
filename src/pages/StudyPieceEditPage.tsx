@@ -553,7 +553,7 @@ export default function StudyPieceEditPage() {
           <CardTitle>Pré-visualização timbrada</CardTitle>
         </CardHeader>
         <CardContent>
-          <div ref={printRef}>
+          <div id="study-piece-print-container" ref={printRef}>
             <StudyPieceDocument
               title={title || 'Sem título'}
               authorName={

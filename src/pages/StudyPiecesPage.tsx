@@ -262,7 +262,7 @@ export default function StudyPiecesPage() {
       ) : null}
 
       <div className="absolute -left-[9999px] top-0" aria-hidden>
-        <div ref={blankPrintRef}>
+        <div id="study-piece-print-container" ref={blankPrintRef}>
           <StudyPieceDocument blankPages={safeBlankCount} />
         </div>
       </div>

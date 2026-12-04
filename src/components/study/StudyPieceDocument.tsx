@@ -50,17 +50,17 @@ export function StudyPieceDocument({
       <article className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none">
         <StudyPieceLetterhead />
         {title ? (
-          <h1 className="study-piece-title text-center mb-2">
+          <h1 className="study-piece-title text-center mb-1.5 mt-1">
             {title}
           </h1>
         ) : null}
         {authorName ? (
-          <p className="study-piece-author text-center mb-6">
+          <p className="study-piece-author text-center mb-4">
             Ir∴ {authorName}
           </p>
         ) : null}
         <div
-          className="prose prose-sm max-w-none text-gray-900 print:text-black study-piece-body"
+          className="study-piece-body max-w-none"
           dangerouslySetInnerHTML={{ __html: safeHtml || '<p></p>' }}
         />
       </article>

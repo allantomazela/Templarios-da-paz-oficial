@@ -39,7 +39,7 @@ export function StudyPieceLetterhead() {
 
       <LetterheadTopRule />
 
-      <p className="study-piece-letterhead-motto text-center mt-2 mb-2 print:mt-1.5 print:mb-1.5">
+      <p className="study-piece-letterhead-motto text-center mt-1 mb-1 print:mt-1 print:mb-1">
         Sabedoria · Força · Beleza
       </p>
 
@@ -51,10 +51,10 @@ export function StudyPieceLetterhead() {
             logoUrl={PUBLIC_DEFAULT_LOGO_URL}
             alt="Brasão da Loja Templários da Paz"
             className="h-full w-full object-contain"
-            fallbackClassName="h-14 w-14 text-[#a6843d]"
+            fallbackClassName="h-10 w-10 text-[#a6843d]"
             width={LODGE_CREST_INTRINSIC}
             height={LODGE_CREST_INTRINSIC}
-            sizes="112px"
+            sizes="72px"
             loading="eager"
             decoding="sync"
             crossOrigin="anonymous"

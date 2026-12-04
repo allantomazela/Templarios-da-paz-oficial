@@ -9,9 +9,9 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | 4255eac |
 
-**O que ficou pronto:** formatação ABNT da peça no timbrado — título destacado (caixa alta); autor no rodapé com oriente + data E∴V∴; corpo Times 12pt, 1,5, justificado e recuo 1,25 cm; cabeçalho nas cores do brasão (bordô `#5b0303` + ouro `#c4a035`) e adornos refinados.
+**O que ficou pronto:** formatação ABNT da peça no timbrado — título destacado; autor no rodapé com oriente + data E∴V∴; corpo Times 12pt / 1,5 / justificado; cabeçalho nas cores do brasão (bordô + ouro) e adornos refinados.
 
 **Arquivos:** `StudyPieceDocument.tsx`, `StudyPieceFooter.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `study-piece-document-format.ts`, `main.css`, `lodge-study-piece-print-style.ts`.
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar pré-visualização/PDF/impressão. Commit/push quando pedir.
+Validar pré-visualização/PDF/impressão no ambiente de produção após o deploy.
 
 ## Como ver isto de novo
 

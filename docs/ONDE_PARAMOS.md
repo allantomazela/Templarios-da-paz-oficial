@@ -9,19 +9,19 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | `fc0104f` |
+| Commit | `7e3742d` |
 
-**O que ficou pronto:** e-mail do digest semanal do Orador via Resend (`run-orador-digest` + `queue_orador_digest_emails`); o botão Enviar resumo dispara notificação in-app e fila de e-mails.
+**O que ficou pronto:** correção de tipagem no `OradorDigestPanel` (`useState<Awaited<...>>`) que quebrava o `tsc` no CI.
 
-**Arquivos:** `run-orador-digest/`, `20261204190000_orador_digest_email_queue.sql`, `OradorDigestPanel.tsx`.
+**Arquivos:** `OradorDigestPanel.tsx`.
 
 ## Banco
 
-Migration `20261204190000_orador_digest_email_queue.sql` aplicada; edge function `run-orador-digest` publicada (`verify_jwt=false`).
+Sem mudança de banco nesta correção.
 
 ## Onde continuar
 
-Validar “Enviar resumo” / “Reenviar” e conferir e-mail + Minhas Mensagens. Commit/push quando pedir (há várias alterações locais do módulo Orador).
+Validar CI verde e o envio do resumo semanal do Orador.
 
 ## Como ver isto de novo
 

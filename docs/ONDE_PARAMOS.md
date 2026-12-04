@@ -9,9 +9,9 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | 431eaa9 |
 
-**O que ficou pronto:** após `git pull` do remoto (timbrado ornamental), correção de Estudos/Peças: cabeçalho menor; corpo do preview com cor forçada (não some no tema dark); impressão via `#study-piece-print-container` na whitelist de `main.css` + `LODGE_STUDY_PIECE_PRINT_STYLE` reforçado.
+**O que ficou pronto:** correção de Estudos/Peças — cabeçalho menor; corpo do preview com cor forçada (tema dark); impressão via `#study-piece-print-container` na whitelist + CSS de print reforçado.
 
 **Arquivos:** `main.css`, `lodge-study-piece-print-style.ts`, `StudyPieceDocument.tsx`, `StudyPieceLetterhead.tsx`, `StudyPieceEditPage.tsx`, `StudyPiecesPage.tsx`.
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar no app: digitar no editor → ver no timbrado → Imprimir / PDF. Depois commit/push se estiver ok.
+Validar no app: digitar → ver no timbrado → Imprimir / PDF.
 
 ## Como ver isto de novo
 

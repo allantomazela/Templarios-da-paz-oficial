@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | `a6e1c9c` |
 
 **O que ficou pronto:** timbrado completo só na 1ª folha; cabeçalho enxuto nas seguintes; fechamento (Ir∴ + oriente + data E∴V∴) só na última folha; numeração no canto inferior direito; papel em branco mantém timbrado completo + rodapé.
 

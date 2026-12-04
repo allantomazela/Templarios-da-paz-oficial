@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | `226880f` |
 
 **O que ficou pronto:** timbrado completo em todas as folhas; paginação mede com tipografia ABNT real e parte parágrafos para preencher até o rodapé; altura do rodapé reservada de forma uniforme.
 

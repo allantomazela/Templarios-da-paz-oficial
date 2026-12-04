@@ -1292,6 +1292,104 @@ body {
   }
 }
 
+/* Editor TipTap de Estudos/Peças — tipografia ABNT na área de escrita */
+.study-piece-editor .study-piece-editor-content.ProseMirror,
+.study-piece-editor .ProseMirror {
+  --study-piece-ink: #1a140c;
+  --study-piece-burgundy: #5b0303;
+  min-height: 420px;
+  padding: 1.25rem 1.5rem 2rem;
+  color: var(--study-piece-ink) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  font-size: 12pt !important;
+  line-height: 1.5 !important;
+  background: transparent;
+}
+
+.study-piece-editor .ProseMirror * {
+  color: inherit;
+  font-family: inherit;
+}
+
+.study-piece-editor .ProseMirror p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--study-piece-ink) !important;
+  font-size: 12pt !important;
+  line-height: 1.5 !important;
+  text-align: justify !important;
+  text-indent: 1.25cm !important;
+}
+
+.study-piece-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: #8a7f72 !important;
+  text-indent: 0 !important;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.study-piece-editor .ProseMirror h2,
+.study-piece-editor .ProseMirror h3 {
+  color: var(--study-piece-burgundy) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  font-size: 12pt !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+  margin: 12pt 0 6pt 0 !important;
+}
+
+.study-piece-editor .ProseMirror h2 {
+  text-transform: uppercase;
+}
+
+.study-piece-editor .ProseMirror h3 {
+  font-style: italic;
+  font-weight: 400 !important;
+}
+
+.study-piece-editor .ProseMirror blockquote {
+  margin: 6pt 0 6pt 2.5cm !important;
+  padding: 0 !important;
+  border: none !important;
+  color: var(--study-piece-ink) !important;
+  font-size: 10pt !important;
+  line-height: 1.5 !important;
+  text-align: justify !important;
+  text-indent: 0 !important;
+}
+
+.study-piece-editor .ProseMirror ul,
+.study-piece-editor .ProseMirror ol {
+  margin: 0 0 0 1.25cm !important;
+  padding: 0 !important;
+  color: var(--study-piece-ink) !important;
+}
+
+.study-piece-editor .ProseMirror li {
+  margin: 0 !important;
+  color: var(--study-piece-ink) !important;
+  font-size: 12pt !important;
+  line-height: 1.5 !important;
+  text-indent: 0 !important;
+}
+
+.study-piece-editor .ProseMirror strong {
+  color: var(--study-piece-ink) !important;
+  font-weight: 700 !important;
+}
+
+.study-piece-editor .ProseMirror em {
+  color: var(--study-piece-ink) !important;
+  font-style: italic !important;
+}
+
+.study-piece-editor .ProseMirror u {
+  color: var(--study-piece-ink) !important;
+}
+
 /* Melhor espaçamento de texto global - Usando variáveis CSS customizáveis */
 p {
   letter-spacing: var(--typography-letter-spacing, 0.025em);

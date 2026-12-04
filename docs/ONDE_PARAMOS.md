@@ -9,11 +9,11 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | `226880f` |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** timbrado completo em todas as folhas; paginação mede com tipografia ABNT real e parte parágrafos para preencher até o rodapé; altura do rodapé reservada de forma uniforme.
+**O que ficou pronto:** editor TipTap próprio de Estudos/Peças com tipografia ABNT na área de escrita, toolbar formal (seção, citação, justificar) e desacoplado do editor de Atas.
 
-**Arquivos:** `StudyPieceDocument.tsx`, `lodge-study-piece-paginate.ts`, `main.css`, `lodge-study-piece-print-style.ts`.
+**Arquivos:** `StudyPieceRichTextEditor.tsx`, `StudyPieceEditor.tsx`, `main.css`.
 
 ## Banco
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar pré-visualização multi-página (texto até o rodapé + cabeçalho em todas). Commit/push quando pedir.
+Validar o novo editor na tela de edição da peça. Commit/push quando pedir.
 
 ## Como ver isto de novo
 

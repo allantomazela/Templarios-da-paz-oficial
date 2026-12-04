@@ -1,4 +1,4 @@
-import { RichTextEditor } from '@/components/minutes/RichTextEditor'
+import { StudyPieceRichTextEditor } from '@/components/study/StudyPieceRichTextEditor'
 
 interface StudyPieceEditorProps {
   content: string
@@ -6,7 +6,7 @@ interface StudyPieceEditorProps {
   disabled?: boolean
 }
 
-/** Reutiliza o TipTap das atas — sem alterar o módulo de Atas. */
+/** Editor formal de Estudos/Peças (TipTap ABNT — independente das Atas). */
 export function StudyPieceEditor({
   content,
   onChange,
@@ -17,11 +17,7 @@ export function StudyPieceEditor({
       className={disabled ? 'pointer-events-none opacity-70' : undefined}
       aria-disabled={disabled}
     >
-      <RichTextEditor
-        content={content}
-        onChange={onChange}
-        placeholder="Escreva a peça em prosa contínua. Na pré-visualização o texto segue ABNT (Times 12pt, justificado, recuo de parágrafo)."
-      />
+      <StudyPieceRichTextEditor content={content} onChange={onChange} />
     </div>
   )
 }

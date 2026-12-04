@@ -9,11 +9,11 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | 3bf0052 |
 
-**O que ficou pronto:** remoção dos adornos do cabeçalho de Estudos/Peças (cantoneiras, réguas, colunas). Mantidos brasão, esquadro/compasso, textos e cores da marca.
+**O que ficou pronto:** remoção dos adornos do cabeçalho de Estudos/Peças. Mantidos brasão, esquadro/compasso, textos e cores da marca.
 
-**Arquivos:** `StudyPieceLetterhead.tsx` (simplificado); removido `StudyPieceLetterheadOrnaments.tsx`.
+**Arquivos:** `StudyPieceLetterhead.tsx`; removido `StudyPieceLetterheadOrnaments.tsx`.
 
 ## Banco
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar preview; commit/push quando pedir.
+Validar preview no ambiente após o deploy.
 
 ## Como ver isto de novo
 

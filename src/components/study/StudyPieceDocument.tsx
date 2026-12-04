@@ -50,12 +50,12 @@ export function StudyPieceDocument({
       <article className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none">
         <StudyPieceLetterhead />
         {title ? (
-          <h1 className="text-center text-lg font-bold mb-2 print:text-base">
+          <h1 className="study-piece-title text-center mb-2">
             {title}
           </h1>
         ) : null}
         {authorName ? (
-          <p className="text-center text-sm text-gray-700 mb-6 print:text-xs print:text-black">
+          <p className="study-piece-author text-center mb-6">
             Ir∴ {authorName}
           </p>
         ) : null}

@@ -745,6 +745,181 @@ body {
   text-align: center;
 }
 
+/*
+ * Timbrado Estudos/Peças — tipografia clássica maçônica.
+ * Isola do tema global (`p/h* { color: branco }`) para a folha A4.
+ */
+.study-piece-letterhead,
+.study-piece-letterhead p {
+  color: #1a140c !important;
+  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  letter-spacing: normal;
+  line-height: 1.25;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: none;
+}
+
+.study-piece-letterhead {
+  padding: 0.35rem 0.4rem 0.55rem;
+  border: 1px solid #c4b089;
+  background:
+    linear-gradient(180deg, #fbf8f1 0%, #ffffff 42%, #ffffff 100%);
+}
+
+.study-piece-letterhead .study-piece-ornament {
+  color: #8a7038;
+}
+
+.study-piece-letterhead-motto {
+  margin: 0 !important;
+  color: #8a7038 !important;
+  font-size: 9px !important;
+  font-weight: 600;
+  letter-spacing: 0.28em !important;
+  text-indent: 0.28em;
+  text-transform: uppercase !important;
+}
+
+.study-piece-letterhead-eyebrow {
+  margin: 0 0 0.2rem !important;
+  color: #5b0303 !important;
+  font-size: 9px !important;
+  font-weight: 600;
+  letter-spacing: 0.16em !important;
+  text-indent: 0.16em;
+  text-transform: uppercase !important;
+}
+
+.study-piece-letterhead-name {
+  margin: 0 !important;
+  color: #5b0303 !important;
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  line-height: 1.15 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+.study-piece-letterhead-number {
+  margin: 0.15rem 0 0 !important;
+  color: #8a7038 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.2em !important;
+  text-indent: 0.2em;
+}
+
+.study-piece-letterhead-oriens {
+  margin: 0.25rem 0 0 !important;
+  color: #1a140c !important;
+  font-size: 11px !important;
+  font-style: italic;
+}
+
+.study-piece-letterhead-auspices {
+  margin: 0.35rem 0 0 !important;
+  color: #5b0303 !important;
+  font-size: 9px !important;
+  font-weight: 600;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.study-piece-letterhead-crest {
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+.study-piece-letterhead-symbol {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+
+@media (max-width: 640px) {
+  .study-piece-letterhead-crest {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .study-piece-letterhead-symbol {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .study-piece-letterhead-name {
+    font-size: 0.95rem !important;
+  }
+
+  .study-piece-letterhead .study-piece-column-mark {
+    display: none;
+  }
+}
+
+@media print {
+  .study-piece-letterhead {
+    border-color: #1a140c;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .study-piece-letterhead .study-piece-ornament {
+    color: #1a140c;
+  }
+
+  .study-piece-letterhead-crest {
+    width: 24mm;
+    height: 24mm;
+  }
+
+  .study-piece-letterhead-symbol {
+    width: 20mm;
+    height: 20mm;
+  }
+
+  .study-piece-letterhead-name {
+    font-size: 13pt !important;
+  }
+
+  .study-piece-letterhead-motto,
+  .study-piece-letterhead-eyebrow,
+  .study-piece-letterhead-auspices {
+    font-size: 7.5pt !important;
+  }
+
+  .study-piece-letterhead-number,
+  .study-piece-letterhead-oriens {
+    font-size: 9pt !important;
+  }
+}
+
+.study-piece-page .study-piece-title {
+  color: #5b0303 !important;
+  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: 1.125rem !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.study-piece-page .study-piece-author {
+  color: #1a140c !important;
+  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: 0.875rem !important;
+  font-style: italic;
+}
+
+@media print {
+  .study-piece-page .study-piece-title {
+    font-size: 12pt !important;
+  }
+
+  .study-piece-page .study-piece-author {
+    font-size: 10pt !important;
+  }
+}
+
 /* Melhor espaçamento de texto global - Usando variáveis CSS customizáveis */
 p {
   letter-spacing: var(--typography-letter-spacing, 0.025em);

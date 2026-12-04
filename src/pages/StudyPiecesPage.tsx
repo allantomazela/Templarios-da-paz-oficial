@@ -134,9 +134,8 @@ export default function StudyPiecesPage() {
             Papel timbrado em branco
           </CardTitle>
           <CardDescription>
-            Baixe ou imprima folhas padronizadas no timbrado da Loja (brasão e
-            afiliação ao Grande Oriente do Brasil) para escrever à mão ou em
-            outro editor.
+            Baixe ou imprima folhas no timbrado ornamental da Loja (brasão,
+            Esquadro e Compasso e afiliação ao Grande Oriente do Brasil).
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-end gap-3">

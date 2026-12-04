@@ -9,11 +9,11 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | a1f2eb4 |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** redesign do timbrado de Estudos/Peças — brasão oficial em `public/logo-loja-default.png` (circular, fundo transparente), cabeçalho só com logo da Loja + tipografia + texto “Grande Oriente do Brasil” (sem selos GOB/Esquadro duplicados).
+**O que ficou pronto:** timbrado ornamental de Estudos/Peças — brasão 1024px + Esquadro e Compasso, tipografia Palatino, lema Sabedoria/Força/Beleza, colunas, filetes e cantoneiras maçônicas; fundo do PNG do esquadro tornado transparente.
 
-**Arquivos principais:** `src/components/study/StudyPieceLetterhead.tsx`, `public/logo-loja-default.png`, `src/pages/StudyPiecesPage.tsx`.
+**Arquivos principais:** `StudyPieceLetterhead.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `main.css` (bloco `.study-piece-letterhead`), `public/logo-loja-default.png`, `public/esquadro-compasso.png`.
 
 ## Banco
 
@@ -21,8 +21,9 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-1. Conferir preview/PDF/impressão em Estudos/Peças.
-2. Se a logo antiga ainda aparecer, atualizar ou limpar a URL em Configurações → Logo (o `logo_url` do settings sobrescreve o default local).
+1. Validar preview/PDF/impressão do novo cabeçalho.
+2. Se a logo antiga ainda aparecer, limpar/atualizar `logo_url` em Configurações (sobrescreve o default local).
+3. Commit/push quando aprovado.
 
 ## Como ver isto de novo
 

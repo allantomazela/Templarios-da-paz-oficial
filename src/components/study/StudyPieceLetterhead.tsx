@@ -51,7 +51,7 @@ export function StudyPieceLetterhead() {
             logoUrl={PUBLIC_DEFAULT_LOGO_URL}
             alt="Brasão da Loja Templários da Paz"
             className="h-full w-full object-contain"
-            fallbackClassName="h-10 w-10 text-[#a6843d]"
+            fallbackClassName="h-10 w-10 text-[#c4a035]"
             width={LODGE_CREST_INTRINSIC}
             height={LODGE_CREST_INTRINSIC}
             sizes="72px"

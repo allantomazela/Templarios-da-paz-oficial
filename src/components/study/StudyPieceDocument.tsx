@@ -1,4 +1,5 @@
 import { StudyPieceLetterhead } from '@/components/study/StudyPieceLetterhead'
+import { StudyPieceFooter } from '@/components/study/StudyPieceFooter'
 import { sanitizeStudyPieceHtml } from '@/lib/lodge-study-piece-html'
 
 interface StudyPieceDocumentProps {
@@ -11,10 +12,7 @@ interface StudyPieceDocumentProps {
 
 function BlankPageBody() {
   return (
-    <div
-      className="flex-1 min-h-[220mm] print:min-h-[240mm]"
-      aria-hidden
-    />
+    <div className="flex-1 min-h-[180mm] print:min-h-[200mm]" aria-hidden />
   )
 }
 
@@ -30,13 +28,13 @@ export function StudyPieceDocument({
         {Array.from({ length: blankPages }, (_, index) => (
           <article
             key={`blank-${index}`}
-            className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none"
+            className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none flex flex-col"
           >
             <StudyPieceLetterhead />
             <BlankPageBody />
-            <footer className="mt-4 pt-2 border-t border-gray-200 text-[10px] text-gray-500 text-right print:border-black">
-              Folha {index + 1} de {blankPages}
-            </footer>
+            <StudyPieceFooter
+              pageLabel={`Folha ${index + 1} de ${blankPages}`}
+            />
           </article>
         ))}
       </div>
@@ -47,22 +45,16 @@ export function StudyPieceDocument({
 
   return (
     <div className="study-piece-document">
-      <article className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none">
+      <article className="study-piece-page bg-white text-black mx-auto w-full max-w-[210mm] min-h-[297mm] p-8 shadow-sm border border-border print:shadow-none print:border-0 print:max-w-none flex flex-col">
         <StudyPieceLetterhead />
         {title ? (
-          <h1 className="study-piece-title text-center mb-1.5 mt-1">
-            {title}
-          </h1>
-        ) : null}
-        {authorName ? (
-          <p className="study-piece-author text-center mb-4">
-            Ir∴ {authorName}
-          </p>
+          <h1 className="study-piece-title">{title}</h1>
         ) : null}
         <div
-          className="study-piece-body max-w-none"
+          className="study-piece-body flex-1 max-w-none"
           dangerouslySetInnerHTML={{ __html: safeHtml || '<p></p>' }}
         />
+        <StudyPieceFooter authorName={authorName} />
       </article>
     </div>
   )

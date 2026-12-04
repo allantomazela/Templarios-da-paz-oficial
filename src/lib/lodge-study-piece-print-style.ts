@@ -1,11 +1,11 @@
 /**
  * CSS injetado no iframe do react-to-print.
- * Precisa forçar visibility (main.css esconde body *) e tipografia da folha.
+ * Força visibility (main.css esconde body *) + tipografia ABNT da peça.
  */
 export const LODGE_STUDY_PIECE_PRINT_STYLE = `
 @page {
   size: A4 portrait;
-  margin: 12mm 14mm 14mm 14mm;
+  margin: 20mm 20mm 20mm 30mm;
 }
 @media print {
   html, body {
@@ -35,6 +35,9 @@ export const LODGE_STUDY_PIECE_PRINT_STYLE = `
     box-shadow: none !important;
   }
   .study-piece-page {
+    --study-piece-burgundy: #5b0303;
+    --study-piece-gold: #c4a035;
+    --study-piece-ink: #1a140c;
     break-after: page;
     page-break-after: always;
     box-shadow: none !important;
@@ -46,32 +49,54 @@ export const LODGE_STUDY_PIECE_PRINT_STYLE = `
     min-height: auto !important;
     background: #fff !important;
     color: #1a140c !important;
+    display: flex !important;
+    flex-direction: column !important;
   }
   .study-piece-page:last-child {
     break-after: auto;
     page-break-after: auto;
   }
-  .study-piece-page,
-  .study-piece-page * {
-    letter-spacing: normal !important;
-    word-spacing: normal !important;
+  .study-piece-page .study-piece-title {
+    color: #5b0303 !important;
+    font-family: 'Times New Roman', Times, Georgia, serif !important;
+    font-size: 14pt !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    margin: 10pt 0 14pt 0 !important;
   }
   .study-piece-page .study-piece-body,
   .study-piece-page .study-piece-body p,
-  .study-piece-page .study-piece-body li,
-  .study-piece-page .study-piece-body h1,
-  .study-piece-page .study-piece-body h2,
-  .study-piece-page .study-piece-body h3,
-  .study-piece-page .study-piece-body span,
-  .study-piece-page .study-piece-body strong,
-  .study-piece-page .study-piece-body em {
+  .study-piece-page .study-piece-body li {
+    color: #1a140c !important;
+    font-family: 'Times New Roman', Times, Georgia, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+  .study-piece-page .study-piece-body p {
+    text-align: justify !important;
+    text-indent: 1.25cm !important;
+    margin: 0 !important;
+  }
+  .study-piece-page .study-piece-footer {
+    margin-top: auto !important;
+    text-align: center !important;
+  }
+  .study-piece-page .study-piece-footer-author {
+    font-family: 'Times New Roman', Times, Georgia, serif !important;
+    font-size: 12pt !important;
+    font-weight: 700 !important;
     color: #1a140c !important;
   }
-  .study-piece-page .study-piece-title {
-    color: #5b0303 !important;
-  }
-  .study-piece-page .study-piece-author {
+  .study-piece-page .study-piece-footer-place-date {
+    font-family: 'Times New Roman', Times, Georgia, serif !important;
+    font-size: 11pt !important;
+    font-style: italic !important;
     color: #1a140c !important;
+  }
+  .study-piece-letterhead .study-piece-ornament,
+  .study-piece-letterhead .study-piece-ornament-gold {
+    color: #c4a035 !important;
   }
 }
 `

@@ -749,12 +749,20 @@ body {
 }
 
 /*
- * Timbrado Estudos/Peças — tipografia clássica maçônica.
+ * Timbrado Estudos/Peças — cores do brasão oficial (bordô + ouro)
+ * e corpo alinhado à ABNT NBR 14724 (Times 12pt, 1,5, justificado).
  * Isola do tema global (`p/h* { color: branco }`) para a folha A4.
  */
+.study-piece-page {
+  --study-piece-burgundy: #5b0303;
+  --study-piece-gold: #c4a035;
+  --study-piece-ink: #1a140c;
+  --study-piece-cream: #fbf6ea;
+}
+
 .study-piece-letterhead,
 .study-piece-letterhead p {
-  color: #1a140c !important;
+  color: var(--study-piece-ink) !important;
   font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   letter-spacing: normal;
   line-height: 1.25;
@@ -764,31 +772,38 @@ body {
 }
 
 .study-piece-letterhead {
-  padding: 0.2rem 0.3rem 0.35rem;
-  border: 1px solid #c4b089;
+  padding: 0.25rem 0.35rem 0.4rem;
+  border: 1.5px solid var(--study-piece-gold);
+  box-shadow: inset 0 0 0 1px rgba(91, 3, 3, 0.12);
   background:
-    linear-gradient(180deg, #fbf8f1 0%, #ffffff 42%, #ffffff 100%);
+    linear-gradient(
+      180deg,
+      var(--study-piece-cream) 0%,
+      #ffffff 48%,
+      #ffffff 100%
+    );
 }
 
-.study-piece-letterhead .study-piece-ornament {
-  color: #8a7038;
+.study-piece-letterhead .study-piece-ornament,
+.study-piece-letterhead .study-piece-ornament-gold {
+  color: var(--study-piece-gold);
 }
 
 .study-piece-letterhead-motto {
   margin: 0 !important;
-  color: #8a7038 !important;
+  color: var(--study-piece-gold) !important;
   font-size: 7.5px !important;
-  font-weight: 600;
-  letter-spacing: 0.22em !important;
-  text-indent: 0.22em;
+  font-weight: 700;
+  letter-spacing: 0.24em !important;
+  text-indent: 0.24em;
   text-transform: uppercase !important;
 }
 
 .study-piece-letterhead-eyebrow {
   margin: 0 0 0.1rem !important;
-  color: #5b0303 !important;
+  color: var(--study-piece-burgundy) !important;
   font-size: 7.5px !important;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em !important;
   text-indent: 0.12em;
   text-transform: uppercase !important;
@@ -796,7 +811,7 @@ body {
 
 .study-piece-letterhead-name {
   margin: 0 !important;
-  color: #5b0303 !important;
+  color: var(--study-piece-burgundy) !important;
   font-size: 0.95rem !important;
   font-weight: 700;
   line-height: 1.1 !important;
@@ -806,16 +821,16 @@ body {
 
 .study-piece-letterhead-oriens {
   margin: 0.2rem 0 0 !important;
-  color: #1a140c !important;
+  color: var(--study-piece-ink) !important;
   font-size: 10px !important;
   font-style: italic;
 }
 
 .study-piece-letterhead-auspices {
   margin: 0.2rem 0 0 !important;
-  color: #5b0303 !important;
+  color: var(--study-piece-burgundy) !important;
   font-size: 7.5px !important;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
 }
@@ -828,6 +843,7 @@ body {
 .study-piece-letterhead-symbol {
   width: 3.5rem;
   height: 3.5rem;
+  color: var(--study-piece-burgundy);
 }
 
 @media (max-width: 640px) {
@@ -852,14 +868,15 @@ body {
 
 @media print {
   .study-piece-letterhead {
-    border-color: #1a140c;
+    border-color: var(--study-piece-gold);
     background: #ffffff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .study-piece-letterhead .study-piece-ornament {
-    color: #1a140c;
+  .study-piece-letterhead .study-piece-ornament,
+  .study-piece-letterhead .study-piece-ornament-gold {
+    color: var(--study-piece-gold);
   }
 
   .study-piece-letterhead-crest {
@@ -887,23 +904,20 @@ body {
   }
 }
 
+/* Título da peça — destaque ABNT (centralizado, negrito, caixa alta) */
 .study-piece-page .study-piece-title {
-  color: #5b0303 !important;
-  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  font-size: 1.125rem !important;
-  font-weight: 700;
+  color: var(--study-piece-burgundy) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  font-size: 14pt !important;
+  font-weight: 700 !important;
   letter-spacing: 0.04em;
-  text-transform: none;
+  line-height: 1.3 !important;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 1.1rem 0 1.35rem 0 !important;
 }
 
-.study-piece-page .study-piece-author {
-  color: #1a140c !important;
-  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  font-size: 0.875rem !important;
-  font-style: italic;
-}
-
-/* Isola o corpo do tema dark / tipografia global (p branco). */
+/* Corpo ABNT NBR 14724: Times 12pt, 1,5, justificado, recuo 1,25cm */
 .study-piece-page .study-piece-body,
 .study-piece-page .study-piece-body p,
 .study-piece-page .study-piece-body li,
@@ -916,45 +930,141 @@ body {
 .study-piece-page .study-piece-body u,
 .study-piece-page .study-piece-body blockquote,
 .study-piece-page .study-piece-body a {
-  color: #1a140c !important;
-  font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  letter-spacing: normal;
-  line-height: 1.55;
+  color: var(--study-piece-ink) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  letter-spacing: normal !important;
+  line-height: 1.5 !important;
 }
 
 .study-piece-page .study-piece-body p {
-  margin: 0 0 0.75em 0 !important;
-  font-size: 11.5pt !important;
+  margin: 0 0 0 0 !important;
+  padding: 0 !important;
+  font-size: 12pt !important;
   font-weight: 400 !important;
+  text-align: justify !important;
+  text-indent: 1.25cm !important;
   text-transform: none !important;
 }
 
 .study-piece-page .study-piece-body h1,
 .study-piece-page .study-piece-body h2,
 .study-piece-page .study-piece-body h3 {
-  color: #5b0303 !important;
+  color: var(--study-piece-burgundy) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
   font-weight: 700 !important;
-  margin: 0.9em 0 0.4em 0 !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+  margin: 12pt 0 6pt 0 !important;
+  line-height: 1.5 !important;
+}
+
+.study-piece-page .study-piece-body h1 {
+  font-size: 12pt !important;
+  text-transform: uppercase;
+}
+
+.study-piece-page .study-piece-body h2 {
+  font-size: 12pt !important;
+}
+
+.study-piece-page .study-piece-body h3 {
+  font-size: 12pt !important;
+  font-style: italic;
+  font-weight: 400 !important;
 }
 
 .study-piece-page .study-piece-body ul,
 .study-piece-page .study-piece-body ol {
-  margin: 0 0 0.75em 1.25em !important;
-  color: #1a140c !important;
+  margin: 0 0 0 1.25cm !important;
+  padding: 0 !important;
+  color: var(--study-piece-ink) !important;
+  text-align: justify;
+}
+
+.study-piece-page .study-piece-body li {
+  font-size: 12pt !important;
+  text-indent: 0 !important;
+  margin: 0 !important;
+}
+
+.study-piece-page .study-piece-body blockquote {
+  margin: 6pt 0 6pt 1.25cm !important;
+  padding: 0 !important;
+  font-size: 10pt !important;
+  line-height: 1.5 !important;
+  text-align: justify !important;
+  text-indent: 0 !important;
+}
+
+/* Rodapé: autor + local + data E∴V∴ */
+.study-piece-page .study-piece-footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  text-align: center;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  color: var(--study-piece-ink) !important;
+}
+
+.study-piece-page .study-piece-footer-rule {
+  width: 42%;
+  max-width: 9rem;
+  height: 1px;
+  margin: 0 auto 0.85rem;
+  background: var(--study-piece-gold);
+}
+
+.study-piece-page .study-piece-footer-author,
+.study-piece-page .study-piece-footer-place-date,
+.study-piece-page .study-piece-footer-page {
+  margin: 0 !important;
+  color: var(--study-piece-ink) !important;
+  font-family: 'Times New Roman', Times, Georgia, serif !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  line-height: 1.4 !important;
+}
+
+.study-piece-page .study-piece-footer-author {
+  font-size: 12pt !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.study-piece-page .study-piece-footer-place-date {
+  font-size: 11pt !important;
+  font-style: italic;
+}
+
+.study-piece-page .study-piece-footer-page {
+  margin-top: 0.45rem !important;
+  font-size: 9pt !important;
+  color: #4a4035 !important;
 }
 
 @media print {
   .study-piece-page .study-piece-title {
-    font-size: 12pt !important;
-  }
-
-  .study-piece-page .study-piece-author {
-    font-size: 10pt !important;
+    font-size: 14pt !important;
   }
 
   .study-piece-page .study-piece-body,
   .study-piece-page .study-piece-body * {
-    color: #1a140c !important;
+    color: var(--study-piece-ink) !important;
+  }
+
+  .study-piece-page .study-piece-body p {
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    text-align: justify !important;
+    text-indent: 1.25cm !important;
+  }
+
+  .study-piece-page .study-piece-footer-author {
+    font-size: 12pt !important;
+  }
+
+  .study-piece-page .study-piece-footer-place-date {
+    font-size: 11pt !important;
   }
 }
 

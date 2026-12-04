@@ -9,9 +9,9 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 03/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | e3da245 |
 
-**O que ficou pronto:** timbrado ornamental de Estudos/Peças — brasão 1024px + Esquadro e Compasso, tipografia Palatino, lema Sabedoria/Força/Beleza, colunas, filetes e cantoneiras maçônicas; fundo do PNG do esquadro tornado transparente.
+**O que ficou pronto:** timbrado ornamental de Estudos/Peças — brasão 1024px + Esquadro e Compasso, tipografia Palatino, lema Sabedoria/Força/Beleza, colunas, filetes e cantoneiras maçônicas; fundo do PNG do esquadro transparente.
 
 **Arquivos principais:** `StudyPieceLetterhead.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `main.css` (bloco `.study-piece-letterhead`), `public/logo-loja-default.png`, `public/esquadro-compasso.png`.
 
@@ -22,8 +22,7 @@ Sem mudança de banco.
 ## Onde continuar
 
 1. Validar preview/PDF/impressão do novo cabeçalho.
-2. Se a logo antiga ainda aparecer, limpar/atualizar `logo_url` em Configurações (sobrescreve o default local).
-3. Commit/push quando aprovado.
+2. Se quiser, reutilizar o mesmo bloco ornamental em outros impressos oficiais.
 
 ## Como ver isto de novo
 

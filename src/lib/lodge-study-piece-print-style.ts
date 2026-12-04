@@ -109,8 +109,11 @@ export const LODGE_STUDY_PIECE_PRINT_STYLE = `
     position: relative !important;
     margin: 0 !important;
     padding-top: 10pt !important;
-    min-height: 28pt !important;
+    min-height: 4.75rem !important;
     text-align: center !important;
+  }
+  .study-piece-page .study-piece-footer-closing-spacer {
+    min-height: 3.6rem !important;
   }
   .study-piece-page .study-piece-footer-author {
     font-family: 'Times New Roman', Times, Georgia, serif !important;

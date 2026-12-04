@@ -62,33 +62,40 @@ export function StudyPieceDocument({
     const nextSlot = probeBodyNextRef.current
     if (!firstSlot || !nextSlot) return
 
-    const widthPx = firstSlot.clientWidth
-    const firstMax = firstSlot.clientHeight
-    const nextMax = nextSlot.clientHeight
-    if (widthPx < 40 || firstMax < 40) {
-      setBodyPages([safeHtml || '<p></p>'])
-      return
+    const runPaginate = () => {
+      const widthPx = firstSlot.clientWidth
+      const firstMax = firstSlot.clientHeight
+      const nextMax = nextSlot.clientHeight
+      if (widthPx < 40 || firstMax < 40 || nextMax < 40) {
+        setBodyPages([safeHtml || '<p></p>'])
+        return
+      }
+
+      const firstBatch = paginateStudyPieceHtml({
+        html: safeHtml || '<p></p>',
+        maxBodyHeightPx: firstMax,
+        widthPx,
+      })
+
+      if (firstBatch.length <= 1) {
+        setBodyPages(firstBatch)
+        return
+      }
+
+      const [firstPage, ...restHtmlParts] = firstBatch
+      const remainderHtml = restHtmlParts.join('')
+      const restPages = paginateStudyPieceHtml({
+        html: remainderHtml,
+        maxBodyHeightPx: nextMax,
+        widthPx,
+      })
+      setBodyPages([firstPage, ...restPages])
     }
 
-    const firstBatch = paginateStudyPieceHtml({
-      html: safeHtml || '<p></p>',
-      maxBodyHeightPx: firstMax,
-      widthPx,
-    })
-
-    if (firstBatch.length <= 1) {
-      setBodyPages(firstBatch)
-      return
-    }
-
-    const [firstPage, ...restHtmlParts] = firstBatch
-    const remainderHtml = restHtmlParts.join('')
-    const restPages = paginateStudyPieceHtml({
-      html: remainderHtml,
-      maxBodyHeightPx: nextMax,
-      widthPx,
-    })
-    setBodyPages([firstPage, ...restPages])
+    runPaginate()
+    // Re-mede após fontes/brasão (altura do cabeçalho pode mudar).
+    const timer = window.setTimeout(runPaginate, 120)
+    return () => window.clearTimeout(timer)
   }, [blankPages, safeHtml, title, authorName])
 
   if (blankPages > 0) {
@@ -113,7 +120,10 @@ export function StudyPieceDocument({
 
   return (
     <div className="study-piece-document">
-      {/* Sondas: 1ª folha (timbrado + título + fechamento) e folha seguinte. */}
+      {/*
+        Sondas: mesma tipografia/timbrado completo das folhas reais.
+        Rodapé com altura reservada (fechamento) para o corpo ir até o limite.
+      */}
       <div className="study-piece-paginate-probe" aria-hidden>
         <StudyPiecePageShell probe>
           <StudyPieceLetterhead variant="full" />
@@ -122,11 +132,11 @@ export function StudyPieceDocument({
           <StudyPieceFooter
             authorName={authorName}
             showClosing
-            pageNumber="1"
+            pageNumber="1 / 1"
           />
         </StudyPiecePageShell>
         <StudyPiecePageShell probe>
-          <StudyPieceLetterhead variant="continuation" />
+          <StudyPieceLetterhead variant="full" />
           <div ref={probeBodyNextRef} className="study-piece-body" />
           <StudyPieceFooter
             authorName={authorName}
@@ -141,9 +151,7 @@ export function StudyPieceDocument({
         const isLast = index === total - 1
         return (
           <StudyPiecePageShell key={`page-${index}`}>
-            <StudyPieceLetterhead
-              variant={isFirst ? 'full' : 'continuation'}
-            />
+            <StudyPieceLetterhead variant="full" />
             {isFirst && title ? (
               <h1 className="study-piece-title">{title}</h1>
             ) : null}

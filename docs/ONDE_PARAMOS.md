@@ -9,11 +9,11 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | `a6e1c9c` |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** timbrado completo só na 1ª folha; cabeçalho enxuto nas seguintes; fechamento (Ir∴ + oriente + data E∴V∴) só na última folha; numeração no canto inferior direito; papel em branco mantém timbrado completo + rodapé.
+**O que ficou pronto:** timbrado completo em todas as folhas; paginação mede com tipografia ABNT real e parte parágrafos para preencher até o rodapé; altura do rodapé reservada de forma uniforme.
 
-**Arquivos:** `StudyPieceDocument.tsx`, `StudyPieceLetterhead.tsx`, `StudyPieceFooter.tsx`, `study-piece-lodge-name.ts`, `main.css`, `lodge-study-piece-print-style.ts`.
+**Arquivos:** `StudyPieceDocument.tsx`, `lodge-study-piece-paginate.ts`, `main.css`, `lodge-study-piece-print-style.ts`.
 
 ## Banco
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar pré-visualização multi-página e impressão. Commit/push quando pedir.
+Validar pré-visualização multi-página (texto até o rodapé + cabeçalho em todas). Commit/push quando pedir.
 
 ## Como ver isto de novo
 

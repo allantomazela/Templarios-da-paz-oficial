@@ -1167,14 +1167,15 @@ body {
   word-break: break-all;
 }
 
-/* Rodapé: fechamento central + número no canto inferior direito */
+/* Rodapé: altura reservada (= fechamento) para o corpo ir até o limite em todas as folhas */
 .study-piece-page .study-piece-footer {
   position: relative;
   width: 100%;
   margin: 0;
   padding-top: 10pt;
   padding-bottom: 2pt;
-  min-height: 28pt;
+  /* Reserva espaço do fechamento (Ir∴ + local/data) + número no canto */
+  min-height: 4.75rem;
   text-align: center;
   font-family: 'Times New Roman', Times, Georgia, serif !important;
   color: var(--study-piece-ink) !important;
@@ -1185,7 +1186,8 @@ body {
 }
 
 .study-piece-page .study-piece-footer-closing-spacer {
-  min-height: 4pt;
+  /* Mantém a mesma reserva quando não há fechamento nesta folha */
+  min-height: 3.6rem;
 }
 
 .study-piece-page .study-piece-footer-rule {

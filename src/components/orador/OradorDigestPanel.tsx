@@ -21,8 +21,8 @@ export function OradorDigestPanel() {
   const { toast } = useToast()
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
-  const [lastRun, setLastRun] = useState<Awaited<
-    ReturnType<typeof getLatestOradorDigestRun>
+  const [lastRun, setLastRun] = useState<
+    Awaited<ReturnType<typeof getLatestOradorDigestRun>>
   >(null)
 
   const load = useCallback(async () => {

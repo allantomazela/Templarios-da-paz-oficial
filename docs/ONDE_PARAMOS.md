@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | `fc0104f` |
 
 **O que ficou pronto:** e-mail do digest semanal do Orador via Resend (`run-orador-digest` + `queue_orador_digest_emails`); o botão Enviar resumo dispara notificação in-app e fila de e-mails.
 

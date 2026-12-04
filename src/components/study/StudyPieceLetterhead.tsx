@@ -2,12 +2,6 @@ import useSiteSettingsStore from '@/stores/useSiteSettingsStore'
 import { BrandLogoImg } from '@/components/brand/BrandLogoImg'
 import { SquareAndCompassIcon } from '@/components/brand/SquareAndCompassIcon'
 import { PUBLIC_DEFAULT_LOGO_URL } from '@/lib/default-brand-assets'
-import {
-  LetterheadBottomRule,
-  LetterheadColumnMark,
-  LetterheadCornerFlourish,
-  LetterheadTopRule,
-} from '@/components/study/StudyPieceLetterheadOrnaments'
 
 /** Resolução intrínseca do brasão em `public/logo-loja-default.png` (retina). */
 const LODGE_CREST_INTRINSIC = 1024 as const
@@ -22,8 +16,8 @@ function lodgeDisplayName(siteTitle: string): string {
 }
 
 /**
- * Timbrado ornamental da folha de Estudos/Peças.
- * Brasão oficial + Esquadro e Compasso, tipografia clássica e adornos maçônicos.
+ * Timbrado da folha de Estudos/Peças.
+ * Brasão oficial + Esquadro e Compasso, sem adornos decorativos.
  */
 export function StudyPieceLetterhead() {
   const { contact, siteTitle } = useSiteSettingsStore()
@@ -31,21 +25,12 @@ export function StudyPieceLetterhead() {
   const city = contact.city?.trim() || 'Botucatu – SP'
 
   return (
-    <header className="study-piece-letterhead relative mb-5 print:mb-4">
-      <LetterheadCornerFlourish position="tl" />
-      <LetterheadCornerFlourish position="tr" />
-      <LetterheadCornerFlourish position="bl" />
-      <LetterheadCornerFlourish position="br" />
-
-      <LetterheadTopRule />
-
+    <header className="study-piece-letterhead mb-5 print:mb-4">
       <p className="study-piece-letterhead-motto text-center mt-1 mb-1 print:mt-1 print:mb-1">
         Sabedoria · Força · Beleza
       </p>
 
       <div className="flex items-center gap-2 sm:gap-3 px-1">
-        <LetterheadColumnMark side="left" />
-
         <div className="study-piece-letterhead-crest flex-shrink-0 flex items-center justify-center">
           <BrandLogoImg
             logoUrl={PUBLIC_DEFAULT_LOGO_URL}
@@ -81,11 +66,7 @@ export function StudyPieceLetterhead() {
             title="Esquadro e Compasso"
           />
         </div>
-
-        <LetterheadColumnMark side="right" />
       </div>
-
-      <LetterheadBottomRule />
     </header>
   )
 }

@@ -9,11 +9,11 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 04/12/2026 |
-| Commit | 4255eac |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** formatação ABNT da peça no timbrado — título destacado; autor no rodapé com oriente + data E∴V∴; corpo Times 12pt / 1,5 / justificado; cabeçalho nas cores do brasão (bordô + ouro) e adornos refinados.
+**O que ficou pronto:** remoção dos adornos do cabeçalho de Estudos/Peças (cantoneiras, réguas, colunas). Mantidos brasão, esquadro/compasso, textos e cores da marca.
 
-**Arquivos:** `StudyPieceDocument.tsx`, `StudyPieceFooter.tsx`, `StudyPieceLetterheadOrnaments.tsx`, `study-piece-document-format.ts`, `main.css`, `lodge-study-piece-print-style.ts`.
+**Arquivos:** `StudyPieceLetterhead.tsx` (simplificado); removido `StudyPieceLetterheadOrnaments.tsx`.
 
 ## Banco
 
@@ -21,7 +21,7 @@ Sem mudança de banco.
 
 ## Onde continuar
 
-Validar pré-visualização/PDF/impressão no ambiente de produção após o deploy.
+Validar preview; commit/push quando pedir.
 
 ## Como ver isto de novo
 

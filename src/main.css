@@ -288,6 +288,10 @@ body {
   #membership-status-report-container *,
   #temple-sales-report-container,
   #temple-sales-report-container *,
+  #gob-annual-closing-container,
+  #gob-annual-closing-container *,
+  #gob-annual-closing-annex-container,
+  #gob-annual-closing-annex-container *,
   #visitor-certificate-container,
   #visitor-certificate-container *,
   #visitor-certificate-dialog-container,
@@ -309,7 +313,8 @@ body {
   #membership-open-report-container,
   #membership-paid-by-brother-report-container,
   #membership-status-report-container,
-  #temple-sales-report-container {
+  #temple-sales-report-container,
+  #gob-annual-closing-container {
     position: absolute;
     left: 0;
     top: 0;
@@ -317,6 +322,20 @@ body {
     min-height: 297mm;
     margin: 0;
     padding: 15mm 20mm;
+    background: white !important;
+    color: black !important;
+    z-index: 9999;
+    box-sizing: border-box;
+  }
+
+  #gob-annual-closing-annex-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 297mm;
+    min-height: 210mm;
+    margin: 0;
+    padding: 10mm;
     background: white !important;
     color: black !important;
     z-index: 9999;
@@ -1804,6 +1823,30 @@ h6 {
   #financial-balancete-container .balancete-table th,
   #financial-balancete-container .balancete-table td {
     padding: 3pt 4pt;
+  }
+
+  #gob-annual-closing-container .balancete-table-wrap,
+  #gob-annual-closing-annex-container .balancete-table-wrap {
+    overflow: visible;
+  }
+
+  #gob-annual-closing-container .balancete-document,
+  #gob-annual-closing-container .balancete-document p,
+  #gob-annual-closing-container .balancete-document h1,
+  #gob-annual-closing-container .balancete-document h2,
+  #gob-annual-closing-container .balancete-document h3,
+  #gob-annual-closing-container .balancete-document td,
+  #gob-annual-closing-container .balancete-document th,
+  #gob-annual-closing-container .balancete-document span,
+  #gob-annual-closing-annex-container .balancete-document,
+  #gob-annual-closing-annex-container .balancete-document p,
+  #gob-annual-closing-annex-container .balancete-document h1,
+  #gob-annual-closing-annex-container .balancete-document h2,
+  #gob-annual-closing-annex-container .balancete-document h3,
+  #gob-annual-closing-annex-container .balancete-document td,
+  #gob-annual-closing-annex-container .balancete-document th,
+  #gob-annual-closing-annex-container .balancete-document span {
+    color: #000000 !important;
   }
 
   #financial-balancete-container .balancete-document,

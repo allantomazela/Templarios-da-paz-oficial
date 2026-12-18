@@ -13,8 +13,10 @@ import {
 } from '@/components/ui/select'
 import { useGobAnnualClosingData } from '@/hooks/use-gob-annual-closing-data'
 import { usePrintReport } from '@/hooks/use-print-report'
-import { A4_REPORT_PRINT_STYLE } from '@/lib/report-print-style'
-import { MEMBERSHIP_PRINT_STYLE_LANDSCAPE } from '@/lib/membership-print-style'
+import {
+  MEMBERSHIP_PRINT_STYLE,
+  MEMBERSHIP_PRINT_STYLE_LANDSCAPE,
+} from '@/lib/membership-print-style'
 import type { BankAccount, Transaction } from '@/lib/data'
 import { GOB_ANNUAL_CLOSING_DEFAULT_YEAR } from '@/lib/gob-annual-closing-constants'
 import { buildGobAnnualClosingReport } from '@/lib/gob-annual-closing'
@@ -91,7 +93,7 @@ export function GobAnnualClosingReport({
   const handlePrintOfficial = usePrintReport({
     contentRef: officialPrintRef,
     documentTitle: `Fechamento_Anual_GOB_${year}`,
-    pageStyle: A4_REPORT_PRINT_STYLE,
+    pageStyle: MEMBERSHIP_PRINT_STYLE,
     successDescription:
       'Use "Salvar como PDF" na janela de impressão para gerar o arquivo.',
     errorDescription: 'Não foi possível exportar o fechamento anual.',
@@ -179,7 +181,7 @@ export function GobAnnualClosingReport({
 
       <Card>
         <CardContent className="overflow-x-auto p-4">
-          <div ref={officialPrintRef}>
+          <div id="gob-annual-closing-container" ref={officialPrintRef}>
             <GobAnnualClosingDocument data={report} />
           </div>
         </CardContent>
@@ -188,7 +190,7 @@ export function GobAnnualClosingReport({
       {showAnnex ? (
         <Card>
           <CardContent className="overflow-x-auto p-4">
-            <div ref={annexPrintRef}>
+            <div id="gob-annual-closing-annex-container" ref={annexPrintRef}>
               <GobAnnualClosingAnnexDocument year={year} data={annex} />
             </div>
           </CardContent>

@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 18/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | `fc65cff` |
 
 **O que ficou pronto:** correção da impressão do Fechamento Anual GOB. A pré-visualização saía em branco porque o CSS de impressão escondia o conteúdo sem o identificador do dossiê. O dossiê e o anexo interno agora entram na lista de impressão e usam o mesmo estilo visível dos demais relatórios financeiros.
 

@@ -9,7 +9,7 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 | Campo | Valor |
 |-------|--------|
 | Data | 18/12/2026 |
-| Commit | alteração local ainda não commitada |
+| Commit | `5221bfb` |
 
 **O que ficou pronto:** manutenção do Fechamento Anual GOB. O PDF oficial mostra caixa, quitações e cronograma de mensalidades. A carga de dados saiu da tela para `useGobAnnualClosingData`. Há um anexo interno da Tesouraria, com nomes, separado do dossiê da Secretaria/GOB.
 

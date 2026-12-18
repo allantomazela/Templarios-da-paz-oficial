@@ -52,6 +52,7 @@ import { AccountingBalanceteReport } from '@/components/financial/AccountingBala
 import { FinancialCustomReport } from '@/components/financial/FinancialCustomReport'
 import { FinancialReportPeriodSelector } from '@/components/financial/FinancialReportPeriodSelector'
 import { MembershipReports } from '@/components/financial/MembershipReports'
+import { GobAnnualClosingReport } from '@/components/financial/GobAnnualClosingReport'
 
 export function FinancialReports() {
   const { accounts, transactions, loading } = useFinancialCoreData({
@@ -158,11 +159,13 @@ export function FinancialReports() {
         <h3 className="text-lg font-medium">Relatórios Financeiros</h3>
         <p className="text-sm text-muted-foreground mt-1">
           Balancete, resumo por categoria, relatório personalizado, mensalidades
-          em aberto e pagas por irmão.
+          em aberto e pagas por irmão e fechamento anual para o GOB.
         </p>
       </div>
 
-      {activeTab !== 'personalizado' && activeTab !== 'mensalidades' ? (
+      {activeTab !== 'personalizado' &&
+      activeTab !== 'mensalidades' &&
+      activeTab !== 'fechamento' ? (
         <div className="no-print rounded-lg border bg-card p-4">
           <FinancialReportPeriodSelector
             value={periodConfig}
@@ -172,11 +175,12 @@ export function FinancialReports() {
       ) : null}
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList>
+        <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1">
           <TabsTrigger value="balancete">Balancete Contábil</TabsTrigger>
           <TabsTrigger value="resumo">Resumo por Categoria</TabsTrigger>
           <TabsTrigger value="personalizado">Personalizado</TabsTrigger>
           <TabsTrigger value="mensalidades">Mensalidades</TabsTrigger>
+          <TabsTrigger value="fechamento">Fechamento Anual GOB</TabsTrigger>
         </TabsList>
 
         <TabsContent value="balancete">
@@ -197,6 +201,13 @@ export function FinancialReports() {
 
         <TabsContent value="mensalidades">
           <MembershipReports />
+        </TabsContent>
+
+        <TabsContent value="fechamento">
+          <GobAnnualClosingReport
+            accounts={accounts}
+            transactions={transactions}
+          />
         </TabsContent>
 
         <TabsContent value="resumo" className="space-y-6">

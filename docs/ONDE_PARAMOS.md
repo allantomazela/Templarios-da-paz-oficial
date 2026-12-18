@@ -8,20 +8,20 @@ Arquivo de continuidade. Leia isto no início de uma sessão e atualize ao termi
 
 | Campo | Valor |
 |-------|--------|
-| Data | 04/12/2026 |
-| Commit | `7e3742d` |
+| Data | 18/12/2026 |
+| Commit | alteração local ainda não commitada |
 
-**O que ficou pronto:** correção de tipagem no `OradorDigestPanel` (`useState<Awaited<...>>`) que quebrava o `tsc` no CI.
+**O que ficou pronto:** manutenção do Fechamento Anual GOB. O PDF oficial mostra caixa, quitações e cronograma de mensalidades. A carga de dados saiu da tela para `useGobAnnualClosingData`. Há um anexo interno da Tesouraria, com nomes, separado do dossiê da Secretaria/GOB.
 
-**Arquivos:** `OradorDigestPanel.tsx`.
+**Arquivos:** `GobAnnualClosingReport.tsx`, `GobAnnualClosingDocument.tsx`, `GobAnnualClosingAnnexDocument.tsx`, `use-gob-annual-closing-data.ts`, `gob-annual-closing-annex.ts`.
 
 ## Banco
 
-Sem mudança de banco nesta correção.
+Sem mudança de banco.
 
 ## Onde continuar
 
-Validar CI verde e o envio do resumo semanal do Orador.
+Entrar no sistema, abrir Financeiro → Relatórios → Fechamento Anual GOB 2026, conferir os três totais de mensalidade e o anexo interno com a planilha do contador (jan–mai ainda fora da tesouraria digital). Imprimir o dossiê GOB sem o anexo.
 
 ## Como ver isto de novo
 
